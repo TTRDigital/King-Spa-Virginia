@@ -2,6 +2,7 @@ import { initForms } from "./forms";
 import { initMedia } from "./media";
 import { initMenus } from "./menu";
 import { initMisc, initSticky } from "./misc";
+import { initPosts } from "./posts";
 import { initSliders } from "./sliders";
 import { initWidgets } from "./widgets";
 
@@ -12,7 +13,7 @@ import { initWidgets } from "./widgets";
  * a module script (components/SiteRuntime.tsx): the pages need no React in the
  * browser. Runs once per page load.
  */
-for (const init of [initMenus, initSticky, initWidgets, initMedia, initSliders, initForms, initMisc]) {
+for (const init of [initMenus, initSticky, initWidgets, initPosts, initMedia, initSliders, initForms, initMisc]) {
   try {
     init();
   } catch (error) {

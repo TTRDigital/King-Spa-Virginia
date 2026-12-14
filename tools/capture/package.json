@@ -1,0 +1,12 @@
+{
+  "name": "ksv-capture-tools",
+  "private": true,
+  "description": "Tools that copy the live site into lib/data (see README.md). Not part of the website build.",
+  "type": "module",
+  "dependencies": {
+    "cheerio": "1.1.2",
+    "cssnano": "7.1.1",
+    "postcss": "8.5.6",
+    "playwright": "1.63.0"
+  }
+}

@@ -131,9 +131,15 @@ Certificate, either way:
 https redirect does not loop behind the proxy. Nothing else in the kingspa.com zone
 needs to change.
 
+## Updating from the live site
+
+When the WordPress site changes, `tools/capture/` copies the changes into `lib/data`
+(fetch, convert, stylesheets, sitemaps, redirects, layout check against live); see
+`tools/capture/README.md`.
+
 ## Notes for later changes
 
-- The site copies the live WordPress site as it was on 26 Oct 2026, including its
+- The site copies the live WordPress site as it was on 14 Dec 2026, including its
   structured data (Rank Math's graph and the DaySpa block, with its rating and price
   list) and robots.txt. Pages edited in Sanity keep their captured sitemap dates;
   new pages are added to the sitemaps automatically.

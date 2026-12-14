@@ -148,7 +148,7 @@ type YTApi = { loaded?: number; Player: new (el: Element, o: object) => YTPlayer
 /** Elementor's YouTube loader: adds the API script once, then checks every 350 ms until it is ready. */
 function onYouTube(cb: (yt: YTApi) => void) {
   const w = window as unknown as { YT?: YTApi };
-  if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) void loadScript("https://www.youtube.com/iframe_api");
+  if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) loadScript("https://www.youtube.com/iframe_api").catch(() => {}); // blocked (ad blocker): the videos just stay empty
   if (w.YT?.loaded) cb(w.YT);
   else setTimeout(() => onYouTube(cb), 350);
 }

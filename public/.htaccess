@@ -37,10 +37,14 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^blog/category/(body-scrubs|facials|korean-spa|massage-guides|plan-your-visit)$ https://%{HTTP_HOST}/blog/category/$1/ [R=301,L,NC]
   RewriteRule ^blog/category/(body-scrubs|facials|korean-spa|massage-guides|plan-your-visit)/$ /blog/category/blog/$1/index.html [L,NC]
 
-  # /blog/page/2/, /blog/page/3/...: the live site shows the blog page again there
-  # (its canonical is /blog/); without the slash it adds one.
-  RewriteRule ^blog/page/([0-9]+)$ https://%{HTTP_HOST}/blog/page/$1/ [R=301,L,NC]
-  RewriteRule ^blog/page/[0-9]+/$ /blog/index.html [L,NC]
+  # Blog paging, as WordPress answers it for the blog's "Load More" posts list: /blog/2/ and
+  # /blog/3/ (also /blog/page/2/...) hold the next posts, page 1 redirects to /blog/, page 0 is
+  # the blog page, and later pages show it with an empty list (/blog/4/). Without the slash it adds one.
+  RewriteRule ^blog/(page/)?([0-9]+)$ https://%{HTTP_HOST}/blog/$1$2/ [R=301,L,NC]
+  RewriteRule ^blog/(page/)?0*1/$ https://%{HTTP_HOST}/blog/ [R=301,L,NC]
+  RewriteRule ^blog/(page/)?0+/$ /blog/index.html [L,NC]
+  RewriteRule ^blog/page/0*([2-4])/$ /blog/$1/index.html [L,NC]
+  RewriteRule ^blog/(page/)?0*([5-9]|[1-9][0-9]+)/$ /blog/4/index.html [L,NC]
 
   # Redirects the WordPress site already made (Rank Math and WordPress's own
   # "old slug" guesses), each straight to the final page in one step.
@@ -60,7 +64,6 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^blog/basic/?$ https://%{HTTP_HOST}/treatments/facial/basic/ [R=301,L,NC]
   RewriteRule ^blog/bath-house/?$ https://%{HTTP_HOST}/explore/korean-bath-spa/bath-house/ [R=301,L,NC]
   RewriteRule ^blog/blog/?$ https://%{HTTP_HOST}/blog/ [R=301,L,NC]
-  RewriteRule ^blog/body-scrub-vs-massage/?$ https://%{HTTP_HOST}/blog/can-body-scrub-remove-dark-spots-king-spa-va/ [R=301,L,NC]
   RewriteRule ^blog/body-scrub/?$ https://%{HTTP_HOST}/body-scrub/ [R=301,L,NC]
   RewriteRule ^blog/bubble-body/?$ https://%{HTTP_HOST}/treatments/couples/bubble-body/ [R=301,L,NC]
   RewriteRule ^blog/can-body-scrub-remove-dark-spots-lets-find-out/?$ https://%{HTTP_HOST}/blog/can-body-scrub-remove-dark-spots-king-spa-va/ [R=301,L,NC]
@@ -322,7 +325,9 @@ ErrorDocument 410 /404-error/index.html
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=21377(?:&|$)
   RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/blog/benefits-of-infrared-sauna-therapy/ [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=21383(?:&|$)
-  RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/blog/can-body-scrub-remove-dark-spots-king-spa-va/ [R=301,L,QSD]
+  RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/blog/body-scrub-vs-massage/ [R=301,L,QSD]
+  RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=22532(?:&|$)
+  RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/black-friday/ [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=22208(?:&|$)
   RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/about/sophia-kim/ [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=2462(?:&|$)
@@ -357,9 +362,9 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/blog/tag/health-benefits/ [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)tag_ID=43(?:&|$)
   RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/blog/tag/virginia-king-spa/ [R=301,L,QSD]
-  # Any other ?p= / ?page_id= -> home page.
+  # Any other ?p= / ?page_id= / ?cat=: not found, as on the live site.
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id|cat)=\d+(?:&|$) [NC]
-  RewriteRule ^(?:index\.php)?$ https://%{HTTP_HOST}/ [R=301,L,QSD]
+  RewriteRule ^(?:index\.php)?$ - [R=404,L]
   # /index.php and /index.html -> home page.
   RewriteRule ^index\.(?:php|html?)$ https://%{HTTP_HOST}/ [R=301,L,NC]
 
