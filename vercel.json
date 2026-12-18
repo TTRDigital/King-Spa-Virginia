@@ -1,0 +1,5293 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci && npm ci --prefix redesign",
+  "buildCommand": "node scripts/build-vercel.mjs",
+  "outputDirectory": ".vercel-out",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/areas-we-serve/day-spa-in-maryland/",
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/areas-we-serve/day-spa-in-new-jersey/",
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/areas-we-serve/day-spa-in-pennsylvania/",
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/about/terms-conditions/",
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/aqua-pool/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/areas-we-serve/",
+      "destination": "/about/areas-we-serve-2/",
+      "permanent": true
+    },
+    {
+      "source": "/back-to-school-special/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/24k-gold/",
+      "destination": "/treatments/facial/24k-gold/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/about/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aqua-pool/",
+      "destination": "/explore/korean-bath-spa/aqua-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/areas-we-serve-2/",
+      "destination": "/about/areas-we-serve-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aromatic-massage/",
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/basic/",
+      "destination": "/treatments/facial/basic/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bath-house/",
+      "destination": "/explore/korean-bath-spa/bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/body-scrub/",
+      "destination": "/body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bubble-body/",
+      "destination": "/treatments/couples/bubble-body/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/can-body-scrub-remove-dark-spots-lets-find-out/",
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/can-body-scrub-remove-dark-spots/",
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cbd-oil-massage/",
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cbd-oil/",
+      "destination": "/body-scrub/women/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chair-massage/",
+      "destination": "/massage-therapy/chair-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/charcoal-sauna/",
+      "destination": "/explore/charcoal-sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/classic/",
+      "destination": "/body-scrub/women/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/combo-massage-2/",
+      "destination": "/massage/combo-massage-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/contact-us/",
+      "destination": "/about/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/couples/",
+      "destination": "/treatments/couples/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-pass/",
+      "destination": "/day-pass/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-spa-in-maryland/",
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-spa-in-new-jersey/",
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-spa-in-pennsylvania/",
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-spa-in-washington-dc/",
+      "destination": "/areas-we-serve/day-spa-in-washington-dc/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-spa-in-west-virginia/",
+      "destination": "/areas-we-serve/day-spa-in-west-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/deep-tissue-massage/",
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dining/",
+      "destination": "/explore/dining/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/discovery/",
+      "destination": "/treatments/facial/discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/explore/",
+      "destination": "/explore/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/facial/",
+      "destination": "/treatments/facial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/faq/",
+      "destination": "/about/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/foot-massage/",
+      "destination": "/massage-therapy/foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gold-aroma-treatment/",
+      "destination": "/treatments/gold-aroma-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/health-benefits/",
+      "destination": "/blog/health-benefits-of-acupressure/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hinoki-bath/",
+      "destination": "/explore/korean-bath-spa/hinoki-bath/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hot-stone-massage/",
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hydrofacial/",
+      "destination": "/treatments/facial/hydrofacial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/infrared-sauna-vs-steam-room/",
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kingspa-virginia-offers/",
+      "destination": "/kingspa-virginia-offers/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-bath-spa/",
+      "destination": "/explore/korean-bath-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-spa/",
+      "destination": "/blog/korean-spa-vs-traditional-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/massage-therapy/",
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/men/",
+      "destination": "/body-scrub/men/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mens-facial/",
+      "destination": "/treatments/facial/mens-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mens-king-body-scrub/",
+      "destination": "/body-scrub/men/mens-king-body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/outdoor-bade-pool/",
+      "destination": "/explore/korean-bath-spa/outdoor-bade-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/oxyjet/",
+      "destination": "/treatments/facial/oxyjet/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/policies/",
+      "destination": "/about/policies/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/price/",
+      "destination": "/price/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/privacy-policy/",
+      "destination": "/about/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/profacial/",
+      "destination": "/treatments/facial/profacial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/relax-and-soothing/",
+      "destination": "/treatments/facial/relax-and-soothing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reviews/",
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saunas-therapy-rooms/",
+      "destination": "/explore/saunas-therapy-rooms/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sitemap/",
+      "destination": "/sitemap/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/skin-plus-facial/",
+      "destination": "/treatments/facial/skin-plus-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sophia-kim/",
+      "destination": "/about/sophia-kim/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sports-massage/",
+      "destination": "/massage-therapy/sports-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/subscribe/",
+      "destination": "/subscribe/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/swedish-massage/",
+      "destination": "/massage-therapy/swedish-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/terms-and-conditions/",
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/treatments/",
+      "destination": "/treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/types-of-facial-treatments-2/",
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/v-steam/",
+      "destination": "/treatments/v-steam/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/water-drop/",
+      "destination": "/treatments/facial/water-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/women/",
+      "destination": "/body-scrub/women/",
+      "permanent": true
+    },
+    {
+      "source": "/body-scrub-2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cbd-oil-massage/",
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/charcoal-sauna/",
+      "destination": "/explore/charcoal-sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/about/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/day-spa-in-maryland/",
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/day-spa-in-new-jersey/",
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/day-spa-in-pennsylvania/",
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/deep-tissue-massage/",
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/dining-and-refreshments/",
+      "destination": "/explore/dining/",
+      "permanent": true
+    },
+    {
+      "source": "/facial-treatments/",
+      "destination": "/treatments/facial/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/about/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/gold-aroma-treatment/",
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/hinoki-bath/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hot-stone-massage/",
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/korean-bath-spa/",
+      "destination": "/explore/korean-bath-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/",
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/aromatic-massage/",
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/cbd-oil-massage/",
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/chair-massage/",
+      "destination": "/massage-therapy/chair-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/combo-massage/",
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/foot-massage/",
+      "destination": "/massage-therapy/foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/hot-stone-massage/",
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/massage/sports-massage/",
+      "destination": "/massage-therapy/sports-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/policies/",
+      "destination": "/about/policies/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/about/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/saunas-therapy-rooms/",
+      "destination": "/explore/saunas-therapy-rooms/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/24k-gold-facial/",
+      "destination": "/treatments/facial/24k-gold/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/basic-facial/",
+      "destination": "/treatments/facial/basic/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/bubble-body/",
+      "destination": "/treatments/couples/bubble-body/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/cbd-oil-massage/",
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/couples-treatments/",
+      "destination": "/treatments/couples/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/deep-tissue-massage/",
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/desembre-oxyjet-elixir-pro-treatment/",
+      "destination": "/treatments/facial/oxyjet/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/hydrofacial-treatment/",
+      "destination": "/treatments/facial/hydrofacial/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/relax-and-soothing-facial/",
+      "destination": "/treatments/facial/relax-and-soothing/",
+      "permanent": true
+    },
+    {
+      "source": "/treatments/swedish-massage/",
+      "destination": "/massage-therapy/swedish-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/v-steam-spa-treatment/",
+      "destination": "/treatments/v-steam/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1123"
+        }
+      ],
+      "destination": "/treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1123"
+        }
+      ],
+      "destination": "/treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1123"
+        }
+      ],
+      "destination": "/treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1123"
+        }
+      ],
+      "destination": "/treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11337"
+        }
+      ],
+      "destination": "/treatments/v-steam/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11337"
+        }
+      ],
+      "destination": "/treatments/v-steam/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11337"
+        }
+      ],
+      "destination": "/treatments/v-steam/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11337"
+        }
+      ],
+      "destination": "/treatments/v-steam/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11359"
+        }
+      ],
+      "destination": "/price/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11359"
+        }
+      ],
+      "destination": "/price/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11359"
+        }
+      ],
+      "destination": "/price/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11359"
+        }
+      ],
+      "destination": "/price/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1170"
+        }
+      ],
+      "destination": "/about/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1170"
+        }
+      ],
+      "destination": "/about/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1170"
+        }
+      ],
+      "destination": "/about/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1170"
+        }
+      ],
+      "destination": "/about/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1178"
+        }
+      ],
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1178"
+        }
+      ],
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1178"
+        }
+      ],
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1178"
+        }
+      ],
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11810"
+        }
+      ],
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11810"
+        }
+      ],
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11810"
+        }
+      ],
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11810"
+        }
+      ],
+      "destination": "/massage-therapy/deep-tissue-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11818"
+        }
+      ],
+      "destination": "/treatments/facial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11818"
+        }
+      ],
+      "destination": "/treatments/facial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11818"
+        }
+      ],
+      "destination": "/treatments/facial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11818"
+        }
+      ],
+      "destination": "/treatments/facial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11849"
+        }
+      ],
+      "destination": "/blog/are-led-facial-treatments-safe/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11849"
+        }
+      ],
+      "destination": "/blog/are-led-facial-treatments-safe/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11849"
+        }
+      ],
+      "destination": "/blog/are-led-facial-treatments-safe/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11849"
+        }
+      ],
+      "destination": "/blog/are-led-facial-treatments-safe/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11971"
+        }
+      ],
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11971"
+        }
+      ],
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11971"
+        }
+      ],
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11971"
+        }
+      ],
+      "destination": "/massage-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11986"
+        }
+      ],
+      "destination": "/massage-therapy/swedish-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "11986"
+        }
+      ],
+      "destination": "/massage-therapy/swedish-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11986"
+        }
+      ],
+      "destination": "/massage-therapy/swedish-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "11986"
+        }
+      ],
+      "destination": "/massage-therapy/swedish-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12014"
+        }
+      ],
+      "destination": "/treatments/facial/24k-gold/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12014"
+        }
+      ],
+      "destination": "/treatments/facial/24k-gold/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12014"
+        }
+      ],
+      "destination": "/treatments/facial/24k-gold/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12014"
+        }
+      ],
+      "destination": "/treatments/facial/24k-gold/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12131"
+        }
+      ],
+      "destination": "/explore/dining/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12131"
+        }
+      ],
+      "destination": "/explore/dining/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12131"
+        }
+      ],
+      "destination": "/explore/dining/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12131"
+        }
+      ],
+      "destination": "/explore/dining/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12277"
+        }
+      ],
+      "destination": "/blog/health-benefits-of-acupressure/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12277"
+        }
+      ],
+      "destination": "/blog/health-benefits-of-acupressure/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12277"
+        }
+      ],
+      "destination": "/blog/health-benefits-of-acupressure/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12277"
+        }
+      ],
+      "destination": "/blog/health-benefits-of-acupressure/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12757"
+        }
+      ],
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12757"
+        }
+      ],
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12757"
+        }
+      ],
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12757"
+        }
+      ],
+      "destination": "/massage-therapy/hot-stone-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12763"
+        }
+      ],
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12763"
+        }
+      ],
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12763"
+        }
+      ],
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12763"
+        }
+      ],
+      "destination": "/massage-therapy/cbd-oil-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12784"
+        }
+      ],
+      "destination": "/massage-therapy/foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "12784"
+        }
+      ],
+      "destination": "/massage-therapy/foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12784"
+        }
+      ],
+      "destination": "/massage-therapy/foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "12784"
+        }
+      ],
+      "destination": "/massage-therapy/foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13190"
+        }
+      ],
+      "destination": "/blog/best-full-service-day-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13190"
+        }
+      ],
+      "destination": "/blog/best-full-service-day-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13190"
+        }
+      ],
+      "destination": "/blog/best-full-service-day-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13190"
+        }
+      ],
+      "destination": "/blog/best-full-service-day-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13200"
+        }
+      ],
+      "destination": "/blog/how-much-does-it-cost-to-go-to-a-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13200"
+        }
+      ],
+      "destination": "/blog/how-much-does-it-cost-to-go-to-a-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13200"
+        }
+      ],
+      "destination": "/blog/how-much-does-it-cost-to-go-to-a-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13200"
+        }
+      ],
+      "destination": "/blog/how-much-does-it-cost-to-go-to-a-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13272"
+        }
+      ],
+      "destination": "/explore/charcoal-sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13272"
+        }
+      ],
+      "destination": "/explore/charcoal-sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13272"
+        }
+      ],
+      "destination": "/explore/charcoal-sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13272"
+        }
+      ],
+      "destination": "/explore/charcoal-sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13428"
+        }
+      ],
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "13428"
+        }
+      ],
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13428"
+        }
+      ],
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "13428"
+        }
+      ],
+      "destination": "/massage-therapy/aromatic-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "14631"
+        }
+      ],
+      "destination": "/blog/herbs-for-v-steaming/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "14631"
+        }
+      ],
+      "destination": "/blog/herbs-for-v-steaming/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "14631"
+        }
+      ],
+      "destination": "/blog/herbs-for-v-steaming/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "14631"
+        }
+      ],
+      "destination": "/blog/herbs-for-v-steaming/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "14663"
+        }
+      ],
+      "destination": "/kingspa-virginia-offers/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "14663"
+        }
+      ],
+      "destination": "/kingspa-virginia-offers/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "14663"
+        }
+      ],
+      "destination": "/kingspa-virginia-offers/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "14663"
+        }
+      ],
+      "destination": "/kingspa-virginia-offers/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "15266"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "15266"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "15266"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "15266"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "15274"
+        }
+      ],
+      "destination": "/blog/what-do-you-need-for-a-spa-day/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "15274"
+        }
+      ],
+      "destination": "/blog/what-do-you-need-for-a-spa-day/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "15274"
+        }
+      ],
+      "destination": "/blog/what-do-you-need-for-a-spa-day/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "15274"
+        }
+      ],
+      "destination": "/blog/what-do-you-need-for-a-spa-day/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16195"
+        }
+      ],
+      "destination": "/blog/day-spa-for-men/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16195"
+        }
+      ],
+      "destination": "/blog/day-spa-for-men/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16195"
+        }
+      ],
+      "destination": "/blog/day-spa-for-men/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16195"
+        }
+      ],
+      "destination": "/blog/day-spa-for-men/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16283"
+        }
+      ],
+      "destination": "/about/policies/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16283"
+        }
+      ],
+      "destination": "/about/policies/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16283"
+        }
+      ],
+      "destination": "/about/policies/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16283"
+        }
+      ],
+      "destination": "/about/policies/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "163"
+        }
+      ],
+      "destination": "/day-pass/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "163"
+        }
+      ],
+      "destination": "/day-pass/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "163"
+        }
+      ],
+      "destination": "/day-pass/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "163"
+        }
+      ],
+      "destination": "/day-pass/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16509"
+        }
+      ],
+      "destination": "/blog/benefits-of-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16509"
+        }
+      ],
+      "destination": "/blog/benefits-of-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16509"
+        }
+      ],
+      "destination": "/blog/benefits-of-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16509"
+        }
+      ],
+      "destination": "/blog/benefits-of-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16526"
+        }
+      ],
+      "destination": "/treatments/couples/bubble-body/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16526"
+        }
+      ],
+      "destination": "/treatments/couples/bubble-body/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16526"
+        }
+      ],
+      "destination": "/treatments/couples/bubble-body/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16526"
+        }
+      ],
+      "destination": "/treatments/couples/bubble-body/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16618"
+        }
+      ],
+      "destination": "/treatments/facial/basic/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16618"
+        }
+      ],
+      "destination": "/treatments/facial/basic/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16618"
+        }
+      ],
+      "destination": "/treatments/facial/basic/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16618"
+        }
+      ],
+      "destination": "/treatments/facial/basic/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16648"
+        }
+      ],
+      "destination": "/massage-therapy/sports-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16648"
+        }
+      ],
+      "destination": "/massage-therapy/sports-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16648"
+        }
+      ],
+      "destination": "/massage-therapy/sports-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16648"
+        }
+      ],
+      "destination": "/massage-therapy/sports-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16663"
+        }
+      ],
+      "destination": "/massage-therapy/chair-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16663"
+        }
+      ],
+      "destination": "/massage-therapy/chair-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16663"
+        }
+      ],
+      "destination": "/massage-therapy/chair-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16663"
+        }
+      ],
+      "destination": "/massage-therapy/chair-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16825"
+        }
+      ],
+      "destination": "/treatments/facial/hydrofacial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16825"
+        }
+      ],
+      "destination": "/treatments/facial/hydrofacial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16825"
+        }
+      ],
+      "destination": "/treatments/facial/hydrofacial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16825"
+        }
+      ],
+      "destination": "/treatments/facial/hydrofacial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16836"
+        }
+      ],
+      "destination": "/treatments/facial/relax-and-soothing/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16836"
+        }
+      ],
+      "destination": "/treatments/facial/relax-and-soothing/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16836"
+        }
+      ],
+      "destination": "/treatments/facial/relax-and-soothing/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16836"
+        }
+      ],
+      "destination": "/treatments/facial/relax-and-soothing/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16890"
+        }
+      ],
+      "destination": "/blog/choosing-the-best-massage-therapist/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16890"
+        }
+      ],
+      "destination": "/blog/choosing-the-best-massage-therapist/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16890"
+        }
+      ],
+      "destination": "/blog/choosing-the-best-massage-therapist/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16890"
+        }
+      ],
+      "destination": "/blog/choosing-the-best-massage-therapist/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16909"
+        }
+      ],
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16909"
+        }
+      ],
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16909"
+        }
+      ],
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16909"
+        }
+      ],
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16954"
+        }
+      ],
+      "destination": "/treatments/facial/oxyjet/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16954"
+        }
+      ],
+      "destination": "/treatments/facial/oxyjet/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16954"
+        }
+      ],
+      "destination": "/treatments/facial/oxyjet/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16954"
+        }
+      ],
+      "destination": "/treatments/facial/oxyjet/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16973"
+        }
+      ],
+      "destination": "/blog/where-to-get-a-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "16973"
+        }
+      ],
+      "destination": "/blog/where-to-get-a-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16973"
+        }
+      ],
+      "destination": "/blog/where-to-get-a-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "16973"
+        }
+      ],
+      "destination": "/blog/where-to-get-a-foot-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17321"
+        }
+      ],
+      "destination": "/treatments/couples/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17321"
+        }
+      ],
+      "destination": "/treatments/couples/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17321"
+        }
+      ],
+      "destination": "/treatments/couples/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17321"
+        }
+      ],
+      "destination": "/treatments/couples/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17396"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-washington-dc/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17396"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-washington-dc/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17396"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-washington-dc/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17396"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-washington-dc/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17537"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-west-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17537"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-west-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17537"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-west-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17537"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-west-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17634"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17634"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17634"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17634"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17866"
+        }
+      ],
+      "destination": "/subscribe/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17866"
+        }
+      ],
+      "destination": "/subscribe/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17866"
+        }
+      ],
+      "destination": "/subscribe/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17866"
+        }
+      ],
+      "destination": "/subscribe/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17921"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17921"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17921"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17921"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17934"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17934"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17934"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17934"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17947"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17947"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17947"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17947"
+        }
+      ],
+      "destination": "/areas-we-serve/day-spa-in-maryland/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17968"
+        }
+      ],
+      "destination": "/body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "17968"
+        }
+      ],
+      "destination": "/body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17968"
+        }
+      ],
+      "destination": "/body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "17968"
+        }
+      ],
+      "destination": "/body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18144"
+        }
+      ],
+      "destination": "/body-scrub/women/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18144"
+        }
+      ],
+      "destination": "/body-scrub/women/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18144"
+        }
+      ],
+      "destination": "/body-scrub/women/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18144"
+        }
+      ],
+      "destination": "/body-scrub/women/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18209"
+        }
+      ],
+      "destination": "/body-scrub/women/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18209"
+        }
+      ],
+      "destination": "/body-scrub/women/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18209"
+        }
+      ],
+      "destination": "/body-scrub/women/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18209"
+        }
+      ],
+      "destination": "/body-scrub/women/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18255"
+        }
+      ],
+      "destination": "/body-scrub/women/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18255"
+        }
+      ],
+      "destination": "/body-scrub/women/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18255"
+        }
+      ],
+      "destination": "/body-scrub/women/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18255"
+        }
+      ],
+      "destination": "/body-scrub/women/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18285"
+        }
+      ],
+      "destination": "/treatments/facial/skin-plus-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18285"
+        }
+      ],
+      "destination": "/treatments/facial/skin-plus-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18285"
+        }
+      ],
+      "destination": "/treatments/facial/skin-plus-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18285"
+        }
+      ],
+      "destination": "/treatments/facial/skin-plus-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18312"
+        }
+      ],
+      "destination": "/treatments/facial/mens-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18312"
+        }
+      ],
+      "destination": "/treatments/facial/mens-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18312"
+        }
+      ],
+      "destination": "/treatments/facial/mens-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18312"
+        }
+      ],
+      "destination": "/treatments/facial/mens-facial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18326"
+        }
+      ],
+      "destination": "/treatments/facial/profacial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18326"
+        }
+      ],
+      "destination": "/treatments/facial/profacial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18326"
+        }
+      ],
+      "destination": "/treatments/facial/profacial/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18326"
+        }
+      ],
+      "destination": "/treatments/facial/profacial/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18343"
+        }
+      ],
+      "destination": "/treatments/facial/water-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18343"
+        }
+      ],
+      "destination": "/treatments/facial/water-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18343"
+        }
+      ],
+      "destination": "/treatments/facial/water-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18343"
+        }
+      ],
+      "destination": "/treatments/facial/water-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18353"
+        }
+      ],
+      "destination": "/treatments/facial/discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18353"
+        }
+      ],
+      "destination": "/treatments/facial/discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18353"
+        }
+      ],
+      "destination": "/treatments/facial/discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18353"
+        }
+      ],
+      "destination": "/treatments/facial/discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18540"
+        }
+      ],
+      "destination": "/treatments/gold-aroma-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "18540"
+        }
+      ],
+      "destination": "/treatments/gold-aroma-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18540"
+        }
+      ],
+      "destination": "/treatments/gold-aroma-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "18540"
+        }
+      ],
+      "destination": "/treatments/gold-aroma-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19099"
+        }
+      ],
+      "destination": "/body-scrub/men/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19099"
+        }
+      ],
+      "destination": "/body-scrub/men/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19099"
+        }
+      ],
+      "destination": "/body-scrub/men/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19099"
+        }
+      ],
+      "destination": "/body-scrub/men/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19157"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/aqua-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19157"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/aqua-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19157"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/aqua-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19157"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/aqua-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19208"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/outdoor-bade-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19208"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/outdoor-bade-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19208"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/outdoor-bade-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19208"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/outdoor-bade-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19256"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19256"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19256"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19256"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19262"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/hinoki-bath/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19262"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/hinoki-bath/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19262"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/hinoki-bath/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19262"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/hinoki-bath/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19328"
+        }
+      ],
+      "destination": "/body-scrub/men/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19328"
+        }
+      ],
+      "destination": "/body-scrub/men/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19328"
+        }
+      ],
+      "destination": "/body-scrub/men/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19328"
+        }
+      ],
+      "destination": "/body-scrub/men/cbd-oil/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19344"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19344"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19344"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19344"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19350"
+        }
+      ],
+      "destination": "/blog/10-reasons-to-visit-the-spa-for-anxiety-relief/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19350"
+        }
+      ],
+      "destination": "/blog/10-reasons-to-visit-the-spa-for-anxiety-relief/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19350"
+        }
+      ],
+      "destination": "/blog/10-reasons-to-visit-the-spa-for-anxiety-relief/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19350"
+        }
+      ],
+      "destination": "/blog/10-reasons-to-visit-the-spa-for-anxiety-relief/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19351"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "19351"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19351"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "19351"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2040"
+        }
+      ],
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2040"
+        }
+      ],
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "2040"
+        }
+      ],
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "2040"
+        }
+      ],
+      "destination": "/about/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20477"
+        }
+      ],
+      "destination": "/body-scrub/men/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20477"
+        }
+      ],
+      "destination": "/body-scrub/men/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20477"
+        }
+      ],
+      "destination": "/body-scrub/men/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20477"
+        }
+      ],
+      "destination": "/body-scrub/men/classic/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20542"
+        }
+      ],
+      "destination": "/massage/combo-massage-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20542"
+        }
+      ],
+      "destination": "/massage/combo-massage-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20542"
+        }
+      ],
+      "destination": "/massage/combo-massage-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20542"
+        }
+      ],
+      "destination": "/massage/combo-massage-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20554"
+        }
+      ],
+      "destination": "/about/areas-we-serve-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20554"
+        }
+      ],
+      "destination": "/about/areas-we-serve-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20554"
+        }
+      ],
+      "destination": "/about/areas-we-serve-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20554"
+        }
+      ],
+      "destination": "/about/areas-we-serve-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20597"
+        }
+      ],
+      "destination": "/body-scrub/men/mens-king-body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "20597"
+        }
+      ],
+      "destination": "/body-scrub/men/mens-king-body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20597"
+        }
+      ],
+      "destination": "/body-scrub/men/mens-king-body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "20597"
+        }
+      ],
+      "destination": "/body-scrub/men/mens-king-body-scrub/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21227"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21227"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21227"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21227"
+        }
+      ],
+      "destination": "/blog/can-body-scrub-remove-dark-spots-king-spa-va/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21272"
+        }
+      ],
+      "destination": "/blog/what-is-a-korean-bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21272"
+        }
+      ],
+      "destination": "/blog/what-is-a-korean-bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21272"
+        }
+      ],
+      "destination": "/blog/what-is-a-korean-bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21272"
+        }
+      ],
+      "destination": "/blog/what-is-a-korean-bath-house/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21279"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21279"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21279"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21279"
+        }
+      ],
+      "destination": "/blog/infrared-sauna-vs-steam-room-which-is-better/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21285"
+        }
+      ],
+      "destination": "/blog/how-often-should-you-get-a-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21285"
+        }
+      ],
+      "destination": "/blog/how-often-should-you-get-a-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21285"
+        }
+      ],
+      "destination": "/blog/how-often-should-you-get-a-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21285"
+        }
+      ],
+      "destination": "/blog/how-often-should-you-get-a-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21291"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21291"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21291"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21291"
+        }
+      ],
+      "destination": "/blog/types-of-facial-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21298"
+        }
+      ],
+      "destination": "/blog/benefits-of-korean-body-scrubs/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21298"
+        }
+      ],
+      "destination": "/blog/benefits-of-korean-body-scrubs/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21298"
+        }
+      ],
+      "destination": "/blog/benefits-of-korean-body-scrubs/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21298"
+        }
+      ],
+      "destination": "/blog/benefits-of-korean-body-scrubs/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21305"
+        }
+      ],
+      "destination": "/blog/best-couples-spa-day-ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21305"
+        }
+      ],
+      "destination": "/blog/best-couples-spa-day-ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21305"
+        }
+      ],
+      "destination": "/blog/best-couples-spa-day-ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21305"
+        }
+      ],
+      "destination": "/blog/best-couples-spa-day-ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21307"
+        }
+      ],
+      "destination": "/blog/best-spa-in-northern-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21307"
+        }
+      ],
+      "destination": "/blog/best-spa-in-northern-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21307"
+        }
+      ],
+      "destination": "/blog/best-spa-in-northern-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21307"
+        }
+      ],
+      "destination": "/blog/best-spa-in-northern-virginia/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21371"
+        }
+      ],
+      "destination": "/blog/korean-spa-vs-traditional-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21371"
+        }
+      ],
+      "destination": "/blog/korean-spa-vs-traditional-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21371"
+        }
+      ],
+      "destination": "/blog/korean-spa-vs-traditional-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21371"
+        }
+      ],
+      "destination": "/blog/korean-spa-vs-traditional-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21377"
+        }
+      ],
+      "destination": "/blog/benefits-of-infrared-sauna-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21377"
+        }
+      ],
+      "destination": "/blog/benefits-of-infrared-sauna-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21377"
+        }
+      ],
+      "destination": "/blog/benefits-of-infrared-sauna-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21377"
+        }
+      ],
+      "destination": "/blog/benefits-of-infrared-sauna-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21383"
+        }
+      ],
+      "destination": "/blog/body-scrub-vs-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "21383"
+        }
+      ],
+      "destination": "/blog/body-scrub-vs-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21383"
+        }
+      ],
+      "destination": "/blog/body-scrub-vs-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "21383"
+        }
+      ],
+      "destination": "/blog/body-scrub-vs-massage/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "22532"
+        }
+      ],
+      "destination": "/black-friday/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "22532"
+        }
+      ],
+      "destination": "/black-friday/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "22532"
+        }
+      ],
+      "destination": "/black-friday/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "22532"
+        }
+      ],
+      "destination": "/black-friday/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "22208"
+        }
+      ],
+      "destination": "/about/sophia-kim/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "22208"
+        }
+      ],
+      "destination": "/about/sophia-kim/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "22208"
+        }
+      ],
+      "destination": "/about/sophia-kim/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "22208"
+        }
+      ],
+      "destination": "/about/sophia-kim/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2462"
+        }
+      ],
+      "destination": "/sitemap/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2462"
+        }
+      ],
+      "destination": "/sitemap/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "2462"
+        }
+      ],
+      "destination": "/sitemap/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "2462"
+        }
+      ],
+      "destination": "/sitemap/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6740"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6740"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "6740"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "6740"
+        }
+      ],
+      "destination": "/explore/korean-bath-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "771"
+        }
+      ],
+      "destination": "/explore/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "771"
+        }
+      ],
+      "destination": "/explore/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "771"
+        }
+      ],
+      "destination": "/explore/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "771"
+        }
+      ],
+      "destination": "/explore/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "818"
+        }
+      ],
+      "destination": "/explore/saunas-therapy-rooms/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "818"
+        }
+      ],
+      "destination": "/explore/saunas-therapy-rooms/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "818"
+        }
+      ],
+      "destination": "/explore/saunas-therapy-rooms/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "818"
+        }
+      ],
+      "destination": "/explore/saunas-therapy-rooms/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "825"
+        }
+      ],
+      "destination": "/about/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "825"
+        }
+      ],
+      "destination": "/about/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "825"
+        }
+      ],
+      "destination": "/about/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "825"
+        }
+      ],
+      "destination": "/about/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "833"
+        }
+      ],
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "833"
+        }
+      ],
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "833"
+        }
+      ],
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "833"
+        }
+      ],
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "9243"
+        }
+      ],
+      "destination": "/about/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "9243"
+        }
+      ],
+      "destination": "/about/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "9243"
+        }
+      ],
+      "destination": "/about/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "9243"
+        }
+      ],
+      "destination": "/about/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "9985"
+        }
+      ],
+      "destination": "/blog/vaginal-steaming-pros-and-cons/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "9985"
+        }
+      ],
+      "destination": "/blog/vaginal-steaming-pros-and-cons/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "9985"
+        }
+      ],
+      "destination": "/blog/vaginal-steaming-pros-and-cons/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "9985"
+        }
+      ],
+      "destination": "/blog/vaginal-steaming-pros-and-cons/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "41"
+        }
+      ],
+      "destination": "/blog/category/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "41"
+        }
+      ],
+      "destination": "/blog/category/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "49"
+        }
+      ],
+      "destination": "/blog/category/blog/korean-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "49"
+        }
+      ],
+      "destination": "/blog/category/blog/korean-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "50"
+        }
+      ],
+      "destination": "/blog/category/blog/body-scrubs/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "50"
+        }
+      ],
+      "destination": "/blog/category/blog/body-scrubs/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "51"
+        }
+      ],
+      "destination": "/blog/category/blog/massage-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "51"
+        }
+      ],
+      "destination": "/blog/category/blog/massage-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "52"
+        }
+      ],
+      "destination": "/blog/category/blog/facials/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "52"
+        }
+      ],
+      "destination": "/blog/category/blog/facials/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "53"
+        }
+      ],
+      "destination": "/blog/category/blog/plan-your-visit/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "53"
+        }
+      ],
+      "destination": "/blog/category/blog/plan-your-visit/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "tag_ID",
+          "value": "42"
+        }
+      ],
+      "destination": "/blog/tag/health-benefits/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "tag_ID",
+          "value": "42"
+        }
+      ],
+      "destination": "/blog/tag/health-benefits/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "tag_ID",
+          "value": "43"
+        }
+      ],
+      "destination": "/blog/tag/virginia-king-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "tag_ID",
+          "value": "43"
+        }
+      ],
+      "destination": "/blog/tag/virginia-king-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:n(0*1)/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/page/:n(0*1)/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/elementor/google-fonts/fonts/:f*",
+      "destination": "/fonts/:f*",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:f(.+\\.(?:jpe?g|png|gif)).webp",
+      "destination": "/images/wp/:f",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:f(.+?)-:w(\\d+)x:h(\\d+).:ext(jpe?g|png|gif|webp)",
+      "destination": "/images/wp/:f.:ext",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:f+",
+      "destination": "/images/wp/:f+",
+      "permanent": true
+    },
+    {
+      "source": "/:s(sitemap|wp-sitemap).xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-posts-post-:n(\\d+).xml",
+      "destination": "/post-sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-posts-page-:n(\\d+).xml",
+      "destination": "/page-sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-taxonomies-category-:n(\\d+).xml",
+      "destination": "/category-sitemap.xml",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/blog/category/:c(body-scrubs|facials|korean-spa|massage-guides|plan-your-visit)/",
+      "destination": "/blog/category/blog/:c/index.html"
+    },
+    {
+      "source": "/blog/:n(0+)/",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/page/:n(0+)/",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/page/:n([2-4])/",
+      "destination": "/blog/:n/index.html"
+    },
+    {
+      "source": "/blog/:n([5-9]|[1-9][0-9]+)/",
+      "destination": "/blog/4/index.html"
+    },
+    {
+      "source": "/blog/page/:n([5-9]|[1-9][0-9]+)/",
+      "destination": "/blog/4/index.html"
+    },
+    {
+      "source": "/:s(post|page|category)-sitemap1.xml",
+      "destination": "/:s-sitemap.xml"
+    },
+    {
+      "source": "/cms/:path+",
+      "destination": "/cms/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/((?!cms(?:/|$)|v1(?:/|$)|v2(?:/|$)).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://www.gstatic.com https://connect.facebook.net https://static.hotjar.com https://script.hotjar.com https://*.hotjar.com https://scripts.clixtell.com https://*.clixtell.com https://analytics.ahrefs.com https://static.klaviyo.com https://*.klaviyo.com https://elfsightcdn.com https://*.elfsight.com https://*.elfsightcdn.com https://static.addtoany.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com https://*.klaviyo.com https://*.elfsight.com https://*.elfsightcdn.com https://static.addtoany.com https://www.gstatic.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://fonts.cdnfonts.com https://*.klaviyo.com https://*.elfsight.com https://*.elfsightcdn.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.doubleclick.net https://www.googleadservices.com https://*.googlesyndication.com https://adservice.google.com https://cct.google https://www.facebook.com https://*.facebook.com https://*.hotjar.com https://*.hotjar.io wss://*.hotjar.com https://*.clixtell.com https://analytics.ahrefs.com https://*.klaviyo.com https://*.elfsight.com https://*.elfsightcdn.com https://static.addtoany.com https://www.youtube.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com https://*.doubleclick.net https://td.doubleclick.net https://www.facebook.com https://*.hotjar.com https://*.klaviyo.com https://*.elfsight.com https://*.elfsightcdn.com https://static.addtoany.com; media-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css|woff2?)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(webp|avif|jpe?g|png|gif|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

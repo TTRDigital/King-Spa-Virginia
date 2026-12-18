@@ -108,6 +108,26 @@ Until the FTP secrets exist the workflow only builds (a check that the site buil
 The form settings are written at deploy time to `api/.config.php`, which is never in
 the repository and is blocked from the web by `.htaccess`.
 
+## Vercel preview (king-spa-virginia.vercel.app)
+
+One Vercel deployment holds three versions, so they can be compared side by side:
+
+| Address | What it is |
+| --- | --- |
+| `/` | This site: the copy of the live site (the same build SiteGround gets) |
+| `/v1/` | Rory's redesign, Direction A (`redesign/`) |
+| `/v2/` | Rory's redesign, Direction B (`redesign/`) |
+
+- `vercel.json` sets the install and build commands; `scripts/build-vercel.mjs` builds both apps and merges them
+  into `.vercel-out/`. To test locally: `npm ci --prefix redesign && node scripts/build-vercel.mjs`.
+- The redirects and headers in `vercel.json` come from `public/.htaccess`. After changing `.htaccess`, run
+  `node scripts/vercel-config.mjs` and commit `vercel.json` (the build stops if it is out of date).
+- Every address on the vercel.app domain sends `X-Robots-Tag: noindex`: it is a preview, and the real site is
+  virginia.kingspa.com.
+- The contact forms post to `/api/form.php`, which only runs on SiteGround, so they don't send on Vercel.
+- Connect the Vercel project to this repository with the production branch `claude/charming-feynman-y7u1sg`,
+  Framework Preset "Other" and the Root Directory left empty; `vercel.json` sets everything else.
+
 ## DNS and HTTPS (Cloudflare)
 
 `virginia.kingspa.com` lives in the kingspa.com Cloudflare zone. Change only this
