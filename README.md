@@ -127,6 +127,7 @@ One Vercel deployment holds three versions, so they can be compared side by side
 - The contact forms post to `/api/form.php`, which only runs on SiteGround, so they don't send on Vercel.
 - Connect the Vercel project to this repository with the production branch `claude/charming-feynman-y7u1sg`,
   Framework Preset "Other" and the Root Directory left empty; `vercel.json` sets everything else.
+- Vercel builds and publishes on every push to that branch (connecting the project alone does not deploy).
 
 ## DNS and HTTPS (Cloudflare)
 
