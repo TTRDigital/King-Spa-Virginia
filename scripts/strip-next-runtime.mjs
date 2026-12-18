@@ -56,9 +56,9 @@ for await (const file of pages(OUT)) {
 console.log(`[pages] Next.js browser runtime removed from ${files} pages (${Math.round(saved / 1024)} KB)`);
 
 // On Vercel (the preview, vercel.json) the PHP form handler is not published: PHP only runs on SiteGround, and
-// Vercel would serve the file's source. Vercel's Next.js builder takes public/ files from public/ itself, so the
-// folder goes there too (in Vercel's build copy; after a local `vercel build`, `git checkout public/api`).
+// Vercel would serve the file's source. /.vercelignore keeps public/api/ out of Vercel's copy of the repository;
+// this catches a copy made some other way.
 if (process.env.VERCEL) {
-  for (const dir of [path.join(OUT, "api"), path.resolve("public", "api")]) await rm(dir, { recursive: true, force: true });
-  console.log("[pages] api/ (the PHP form handler) left out of the Vercel build");
+  await rm(path.join(OUT, "api"), { recursive: true, force: true });
+  console.log("[pages] out/api/ (the PHP form handler) left out of the Vercel build");
 }

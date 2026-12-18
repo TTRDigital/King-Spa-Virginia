@@ -1,0 +1,3 @@
+# Not uploaded to Vercel (the preview, vercel.json): the SiteGround PHP form handler. PHP doesn't run on Vercel,
+# which would serve the file's source instead.
+/public/api
