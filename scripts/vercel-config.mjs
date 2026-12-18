@@ -1,8 +1,10 @@
-// Writes /vercel.json for the Vercel preview (king-spa-virginia.vercel.app): the live-site copy at /,
-// Rory's redesign at /v1/ (Direction A) and /v2/ (Direction B). The redirects are read from
-// public/.htaccess, so old WordPress addresses behave on Vercel as they do on SiteGround.
-// Run it after changing public/.htaccess:  node scripts/vercel-config.mjs
-// (scripts/build-vercel.mjs stops when vercel.json is out of date.)
+// Writes /vercel.json: one Vercel project (king-spa-virginia.vercel.app) with two services,
+//   app       this repository's site, the copy of the live site, at /
+//   redesign  Rory's redesign (redesign/): Direction A at /v1/, Direction B at /v2/, its photos at /photos/
+//             and its build files at /redesign/
+// The app's redirects, rewrites and headers are read from public/.htaccess, so old WordPress addresses behave
+// on Vercel as they do on SiteGround. Run it after changing public/.htaccess:  node scripts/vercel-config.mjs
+// `node scripts/vercel-config.mjs --check` (in the deploy workflow) fails when vercel.json is out of date.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -65,36 +67,59 @@ export function buildConfig() {
   );
 
   // Security headers and the Content-Security-Policy from public/.htaccess. The CSP covers the live-site copy
-  // only: the Studio (/cms) and the redesign (/v1, /v2) load other hosts.
+  // only, not the Studio (/cms), which loads many Sanity hosts.
   const header = (name) => htaccess.match(new RegExp(`Header always set ${name} "([^"]+)"`))[1];
   const security = ["X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy", "Strict-Transport-Security"]
     .map((key) => ({ key, value: header(key) }));
-  const headers = [
-    // The vercel.app address is a preview: kept out of search results (the real site is virginia.kingspa.com).
-    { source: "/(.*)", headers: [...security, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
-    { source: "/((?!cms(?:/|$)|v1(?:/|$)|v2(?:/|$)).*)", headers: [{ key: "Content-Security-Policy", value: header("Content-Security-Policy") }] },
+  const appHeaders = [
+    { source: "/((?!cms(?:/|$)).*)", headers: [{ key: "Content-Security-Policy", value: header("Content-Security-Policy") }] },
     { source: "/(.*)\\.(js|css|woff2?)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/(.*)\\.(webp|avif|jpe?g|png|gif|svg|ico)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
   ];
 
   return {
     $schema: "https://openapi.vercel.sh/vercel.json",
-    framework: null,
-    installCommand: "npm ci && npm ci --prefix redesign",
-    buildCommand: "node scripts/build-vercel.mjs",
-    outputDirectory: ".vercel-out",
+    services: {
+      app: {
+        root: ".",
+        framework: "nextjs",
+        // api/form.php is the SiteGround form handler: PHP does not run on Vercel, so it is not published there.
+        buildCommand: "npm run build && rm -rf out/api",
+        redirects,
+        rewrites,
+        headers: appHeaders,
+      },
+      redesign: {
+        root: "redesign",
+        framework: "nextjs",
+        buildCommand: "npm run build",
+        headers: [{ source: "/redesign/_next/static/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }],
+      },
+    },
     trailingSlash: true,
-    cleanUrls: false,
-    redirects,
-    rewrites,
-    headers,
+    // Public paths: the redesign's, then everything else to the live-site copy.
+    rewrites: [
+      { source: "/:dir(v1|v2|photos|redesign)/:path*", destination: { service: "redesign" } },
+      { source: "/(.*)", destination: { service: "app" } },
+    ],
+    headers: [
+      // The vercel.app address is a preview: kept out of search results (the real site is virginia.kingspa.com).
+      { source: "/(.*)", headers: [...security, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ],
   };
 }
 
 export const configText = () => JSON.stringify(buildConfig(), null, 2) + "\n";
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  writeFileSync(`${root}vercel.json`, configText());
-  const c = buildConfig();
-  console.log(`vercel.json: ${c.redirects.length} redirects, ${c.rewrites.length} rewrites, ${c.headers.length} header rules`);
+  if (process.argv.includes("--check")) {
+    if (readFileSync(`${root}vercel.json`, "utf8") !== configText()) {
+      console.error("vercel.json is out of date with public/.htaccess: run `node scripts/vercel-config.mjs` and commit it.");
+      process.exit(1);
+    }
+  } else {
+    writeFileSync(`${root}vercel.json`, configText());
+    const { app } = buildConfig().services;
+    console.log(`vercel.json: app service with ${app.redirects.length} redirects and ${app.rewrites.length} rewrites`);
+  }
 }

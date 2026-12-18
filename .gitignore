@@ -19,4 +19,3 @@ npm-debug.log*
 # Icon fonts cut down to the icons in use (scripts/optimize-images.mjs, from assets/icon-fonts)
 /public/wp-assets/plugins/elementor/assets/lib/eicons/fonts/
 /public/wp-assets/plugins/elementor/assets/lib/font-awesome/webfonts/
-.vercel-out

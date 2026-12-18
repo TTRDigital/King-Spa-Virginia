@@ -110,24 +110,23 @@ the repository and is blocked from the web by `.htaccess`.
 
 ## Vercel preview (king-spa-virginia.vercel.app)
 
-One Vercel deployment holds three versions, so they can be compared side by side:
+One Vercel project with two services (`vercel.json`), so the versions can be compared side by side:
 
-| Address | What it is |
-| --- | --- |
-| `/` | This site: the copy of the live site (the same build SiteGround gets) |
-| `/v1/` | Rory's redesign, Direction A (`redesign/`) |
-| `/v2/` | Rory's redesign, Direction B (`redesign/`) |
+| Address | Service | What it is |
+| --- | --- | --- |
+| `/` (everything not below) | `app` (repository root) | This site: the copy of the live site (the same build SiteGround gets) |
+| `/v1/` | `redesign` (`redesign/`) | Rory's redesign, Direction A |
+| `/v2/` | `redesign` | Rory's redesign, Direction B |
+| `/photos/`, `/redesign/` | `redesign` | The redesign's photos and build files |
 
-- `vercel.json` sets the install and build commands; `scripts/build-vercel.mjs` builds both apps and merges them
-  into `.vercel-out/`. To test locally: `npm ci --prefix redesign && node scripts/build-vercel.mjs`.
-- The redirects and headers in `vercel.json` come from `public/.htaccess`. After changing `.htaccess`, run
-  `node scripts/vercel-config.mjs` and commit `vercel.json` (the build stops if it is out of date).
+- Both services are static Next.js exports; neither calls the other, so there are no service bindings.
+- The `app` service's redirects, rewrites and headers come from `public/.htaccess`. After changing `.htaccess`,
+  run `node scripts/vercel-config.mjs` and commit `vercel.json` (the deploy workflow stops if it is out of date).
 - Every address on the vercel.app domain sends `X-Robots-Tag: noindex`: it is a preview, and the real site is
   virginia.kingspa.com.
 - The contact forms post to `/api/form.php`, which only runs on SiteGround, so they don't send on Vercel.
-- Connect the Vercel project to this repository with the production branch `claude/charming-feynman-y7u1sg`,
-  Framework Preset "Other" and the Root Directory left empty; `vercel.json` sets everything else.
-- Vercel builds and publishes on every push to that branch (connecting the project alone does not deploy).
+- Vercel builds and publishes on every push to the production branch (`claude/charming-feynman-y7u1sg`);
+  connecting the project alone does not deploy. Test the build locally with `vercel build` (Vercel CLI).
 
 ## DNS and HTTPS (Cloudflare)
 

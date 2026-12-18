@@ -48,6 +48,10 @@ jobs:
 
       - run: npm ci
 
+      # vercel.json (the Vercel preview) carries the redirects from public/.htaccess: stop if it was not regenerated.
+      - name: Check vercel.json
+        run: node scripts/vercel-config.mjs --check
+
       # WebP copies of the photos only change when the photos do.
       - name: Reuse WebP copies
         uses: actions/cache@v4

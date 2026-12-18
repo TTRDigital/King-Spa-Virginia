@@ -5,7 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/js/**", "public/wp-assets/**", "assets/wp-emoji/**", "redesign/**", ".vercel-out/**"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/js/**", "public/wp-assets/**", "assets/wp-emoji/**", "redesign/**", ".vercel/**"]),
 ]);
 
 export default eslintConfig;
