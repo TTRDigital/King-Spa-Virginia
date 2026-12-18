@@ -4,7 +4,7 @@
     "app": {
       "root": ".",
       "framework": "nextjs",
-      "buildCommand": "npm run build && rm -rf out/api",
+      "buildCommand": "npm run build",
       "redirects": [
         {
           "source": "/about-us/",
@@ -5200,35 +5200,35 @@
       "rewrites": [
         {
           "source": "/blog/category/:c(body-scrubs|facials|korean-spa|massage-guides|plan-your-visit)/",
-          "destination": "/blog/category/blog/:c/index.html"
+          "destination": "/blog/category/blog/:c/"
         },
         {
           "source": "/blog/:n(0+)/",
-          "destination": "/blog/index.html"
+          "destination": "/blog/"
         },
         {
           "source": "/blog/page/:n(0+)/",
-          "destination": "/blog/index.html"
+          "destination": "/blog/"
         },
         {
           "source": "/blog/page/:n([2-4])/",
-          "destination": "/blog/:n/index.html"
+          "destination": "/blog/:n/"
         },
         {
           "source": "/blog/:n([5-9]|[1-9][0-9]+)/",
-          "destination": "/blog/4/index.html"
+          "destination": "/blog/4/"
         },
         {
           "source": "/blog/page/:n([5-9]|[1-9][0-9]+)/",
-          "destination": "/blog/4/index.html"
+          "destination": "/blog/4/"
         },
         {
           "source": "/:s(post|page|category)-sitemap1.xml",
           "destination": "/:s-sitemap.xml"
         },
         {
-          "source": "/cms/:path+",
-          "destination": "/cms/index.html"
+          "source": "/cms/(.+)",
+          "destination": "/cms/"
         }
       ],
       "headers": [
@@ -5281,7 +5281,13 @@
   "trailingSlash": true,
   "rewrites": [
     {
-      "source": "/:dir(v1|v2|photos|redesign)/:path*",
+      "source": "/:dir(v1|v2|photos|redesign)",
+      "destination": {
+        "service": "redesign"
+      }
+    },
+    {
+      "source": "/:dir(v1|v2|photos|redesign)/(.*)",
       "destination": {
         "service": "redesign"
       }

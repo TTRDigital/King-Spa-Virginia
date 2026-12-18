@@ -54,16 +54,16 @@ export function buildConfig() {
 
   rewrites.push(
     // /blog/category/<category>/ shows /blog/category/blog/<category>/ (same canonical), as on the live site.
-    { source: `/blog/category/:c(${categories})/`, destination: "/blog/category/blog/:c/index.html" },
+    { source: `/blog/category/:c(${categories})/`, destination: "/blog/category/blog/:c/" },
     // Blog paging for the "Load More" posts list.
-    { source: "/blog/:n(0+)/", destination: "/blog/index.html" },
-    { source: "/blog/page/:n(0+)/", destination: "/blog/index.html" },
-    { source: "/blog/page/:n([2-4])/", destination: "/blog/:n/index.html" },
-    { source: "/blog/:n([5-9]|[1-9][0-9]+)/", destination: "/blog/4/index.html" },
-    { source: "/blog/page/:n([5-9]|[1-9][0-9]+)/", destination: "/blog/4/index.html" },
+    { source: "/blog/:n(0+)/", destination: "/blog/" },
+    { source: "/blog/page/:n(0+)/", destination: "/blog/" },
+    { source: "/blog/page/:n([2-4])/", destination: "/blog/:n/" },
+    { source: "/blog/:n([5-9]|[1-9][0-9]+)/", destination: "/blog/4/" },
+    { source: "/blog/page/:n([5-9]|[1-9][0-9]+)/", destination: "/blog/4/" },
     { source: "/:s(post|page|category)-sitemap1.xml", destination: "/:s-sitemap.xml" },
     // The Sanity Studio is one page; its inner URLs (/cms/structure/...) load it.
-    { source: "/cms/:path+", destination: "/cms/index.html" },
+    { source: "/cms/(.+)", destination: "/cms/" },
   );
 
   // Security headers and the Content-Security-Policy from public/.htaccess. The CSP covers the live-site copy
@@ -83,8 +83,8 @@ export function buildConfig() {
       app: {
         root: ".",
         framework: "nextjs",
-        // api/form.php is the SiteGround form handler: PHP does not run on Vercel, so it is not published there.
-        buildCommand: "npm run build && rm -rf out/api",
+        // On Vercel the build leaves out api/form.php, the SiteGround form handler (scripts/strip-next-runtime.mjs).
+        buildCommand: "npm run build",
         redirects,
         rewrites,
         headers: appHeaders,
@@ -99,7 +99,8 @@ export function buildConfig() {
     trailingSlash: true,
     // Public paths: the redesign's, then everything else to the live-site copy.
     rewrites: [
-      { source: "/:dir(v1|v2|photos|redesign)/:path*", destination: { service: "redesign" } },
+      { source: "/:dir(v1|v2|photos|redesign)", destination: { service: "redesign" } },
+      { source: "/:dir(v1|v2|photos|redesign)/(.*)", destination: { service: "redesign" } },
       { source: "/(.*)", destination: { service: "app" } },
     ],
     headers: [

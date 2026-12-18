@@ -10,7 +10,7 @@
  * stands, or moved to the end of <head> for data-ks-tags="head".
  * Fails the build if a page still references Next.js's scripts afterwards.
  */
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const OUT = path.resolve("out");
@@ -54,3 +54,10 @@ for await (const file of pages(OUT)) {
   }
 }
 console.log(`[pages] Next.js browser runtime removed from ${files} pages (${Math.round(saved / 1024)} KB)`);
+
+// On Vercel (the preview, vercel.json) the PHP form handler is not published: PHP only runs on SiteGround, and
+// Vercel would serve the file's source.
+if (process.env.VERCEL) {
+  await rm(path.join(OUT, "api"), { recursive: true, force: true });
+  console.log("[pages] out/api/ left out of the Vercel build");
+}
