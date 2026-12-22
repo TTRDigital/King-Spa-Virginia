@@ -10,7 +10,7 @@ import { SiteRuntime } from "@/components/SiteRuntime";
 import { BodyTags, FootTags } from "@/components/Analytics";
 import { WpEmoji } from "@/components/WpEmoji";
 
-export const dynamicParams = false;
+// Shared by page.static.tsx (the SiteGround export: only the pages known at build time) and page.vercel.tsx (Vercel: a new draft page opens in a TTR OS preview).
 
 /** The hero background's WebP copies, per screen size as in the page CSS (scripts/optimize-images.mjs). */
 const HERO_SIZES: [number, string][] = [
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return page ? pageMetadata(page) : {};
 }
 
-export default async function Page({ params }: Props) {
+export async function SitePage({ params }: Props) {
   const page = await getPage(toPath((await params).slug));
   if (!page) notFound();
   const chrome = await getChrome();

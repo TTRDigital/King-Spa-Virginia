@@ -119,7 +119,8 @@ One Vercel project with two services (`vercel.json`), so the versions can be com
 | `/v2/` | `redesign` | Rory's redesign, Direction B |
 | `/photos/`, `/redesign/` | `redesign` | The redesign's photos and build files |
 
-- Both services are static Next.js exports; neither calls the other, so there are no service bindings.
+- The `redesign` service is a static Next.js export. The `app` service builds as a normal Next.js app on Vercel (TTR-3984) so
+  TTR OS draft previews work (below); SiteGround still gets the static export. Neither calls the other, so there are no service bindings.
 - The `app` service's redirects, rewrites and headers come from `public/.htaccess`. After changing `.htaccess`,
   run `node scripts/vercel-config.mjs` and commit `vercel.json` (the deploy workflow stops if it is out of date).
 - Every address on the vercel.app domain sends `X-Robots-Tag: noindex`: it is a preview, and the real site is
@@ -127,6 +128,16 @@ One Vercel project with two services (`vercel.json`), so the versions can be com
 - The contact forms post to `/api/form.php`, which only runs on SiteGround, so they don't send on Vercel.
 - Vercel builds and publishes on every push to the production branch (`claude/charming-feynman-y7u1sg`);
   connecting the project alone does not deploy. Test the build locally with `vercel build` (Vercel CLI).
+
+### TTR OS draft previews (Vercel only)
+
+A signed link `/api/preview?path=<page>&exp=<unix seconds>&sig=<hex HMAC-SHA256 of "<path>\n<exp>" with PREVIEW_SECRET>` turns on
+draft mode and opens the page; while it is on, every Sanity read uses the drafts, and a page that is only a draft opens too.
+`/api/preview/exit` turns it off. Files only the Vercel build uses end in `.vercel.ts(x)`; files only the static export uses end in
+`.static.ts(x)` (`pageExtensions` in `next.config.ts`). Vercel environment variables (Production and Preview): `PREVIEW_SECRET`
+(the same secret saved in TTR OS's site connection), `SANITY_READ_TOKEN` (a Sanity Viewer token), and this site's
+`NEXT_PUBLIC_KSV_SANITY_PROJECT_ID` (and `NEXT_PUBLIC_KSV_SANITY_DATASET` if not `production`). Without them the link answers
+"Previews are not set up on this site."
 
 ## DNS and HTTPS (Cloudflare)
 
