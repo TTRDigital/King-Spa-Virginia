@@ -12,8 +12,18 @@ import type { NextConfig } from "next";
  * - CMS updates: rebuild and upload (.github/workflows/deploy-siteground.yml),
  *   started by a push, a Sanity webhook or the "Run workflow" button
  */
+/*
+ * Vercel (TTR-3984): the same site, built as a normal Next.js app so TTR OS draft previews work there (a signed
+ * /api/preview link turns on draft mode and the pages read Sanity drafts). The SiteGround build is unchanged: still
+ * a static export. Files only the Vercel build needs end in .vercel.ts(x) and are left out of the static export;
+ * files only the static export needs end in .static.ts(x) and are left out on Vercel.
+ */
+const onVercel = !!process.env.VERCEL;
+const only = onVercel ? "vercel" : "static";
+
 const nextConfig: NextConfig = {
-  output: "export",
+  ...(onVercel ? {} : { output: "export" as const }),
+  pageExtensions: [`${only}.tsx`, `${only}.ts`, "tsx", "ts"],
   // /about/ -> about/index.html, which Apache serves as is (the WordPress URLs end in a slash too).
   trailingSlash: true,
   poweredByHeader: false,
