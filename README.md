@@ -82,11 +82,11 @@ another project's ID from the environment.
    - `overwrite` replaces Sanity's documents with the built-in content.
    The "only" box limits it to document IDs starting with the given text
    (e.g. `page-_home,siteChrome`).
-5. **Rebuild on publish** (optional) — a Sanity webhook (API → Webhooks) that POSTs to
+5. **Test build on publish** (optional) — a Sanity webhook (API → Webhooks) that POSTs to
    `https://api.github.com/repos/TTRDigital/King-Spa-Virginia/dispatches` with the body
    `{"event_type":"sanity-publish"}` and an `Authorization: Bearer <token>` header
    (a fine-grained GitHub token for this repository with "Contents: read and write").
-   Otherwise run "Deploy to SiteGround" by hand after publishing.
+   It builds the site but doesn't upload it: to put published changes on SiteGround, run "Deploy to SiteGround" by hand.
 
 In the Studio, editors change headings, text, buttons, links and photos (with alt
 text). The "Layout (advanced)" groups hold the class names and settings that tie each
@@ -94,8 +94,9 @@ element to the live stylesheet; leave them unless you know Elementor.
 
 ## Deploy (GitHub Actions → SiteGround over FTPS)
 
-"Deploy to SiteGround" runs on every push to this branch or `main`, on Sanity publish
-(webhook above) and by hand. Repository secrets:
+"Deploy to SiteGround" builds and tests the site on every push to this branch or `main`, on Sanity publish
+(webhook above) and by hand. It uploads only when started by hand (Actions → "Deploy to SiteGround" → Run workflow),
+which replaces the site at SiteGround. Repository secrets:
 
 | Secret | |
 | --- | --- |
@@ -104,7 +105,7 @@ element to the live stylesheet; leave them unless you know Elementor.
 | `RECAPTCHA_SECRET_ELEMENTOR`, `RECAPTCHA_SECRET_CF7` | Optional: secret keys for the reCAPTCHA site keys on the newsletter and review forms, so the server checks them too. |
 | `KLAVIYO_LIST_ID` | Optional: Klaviyo list that newsletter sign-ups join. |
 
-Until the FTP secrets exist the workflow only builds (a check that the site builds).
+Until the FTP secrets exist a run by hand only builds, too.
 The form settings are written at deploy time to `api/.config.php`, which is never in
 the repository and is blocked from the web by `.htaccess`.
 
