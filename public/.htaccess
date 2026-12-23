@@ -162,6 +162,18 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^treatments/relax-and-soothing-facial/?$ https://%{HTTP_HOST}/treatments/facial/relax-and-soothing/ [R=301,L,NC]
   RewriteRule ^treatments/swedish-massage/?$ https://%{HTTP_HOST}/massage-therapy/swedish-massage/ [R=301,L,NC]
   RewriteRule ^v-steam-spa-treatment/?$ https://%{HTTP_HOST}/treatments/v-steam/ [R=301,L,NC]
+  # Addresses that were broken on the WordPress site, or that had a page there and have none here:
+  # the newsletter's two thank-you pages go to the home page.
+  RewriteRule ^promotions/?$ https://%{HTTP_HOST}/kingspa-virginia-offers/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/men/?$ https://%{HTTP_HOST}/body-scrub/men/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/men/cbd-oil/?$ https://%{HTTP_HOST}/body-scrub/men/cbd-oil/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/men/classic/?$ https://%{HTTP_HOST}/body-scrub/men/classic/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/men/mens-king-body-scrub/?$ https://%{HTTP_HOST}/body-scrub/men/mens-king-body-scrub/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/women/?$ https://%{HTTP_HOST}/body-scrub/women/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/women/cbd-oil/?$ https://%{HTTP_HOST}/body-scrub/women/cbd-oil/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/women/classic/?$ https://%{HTTP_HOST}/body-scrub/women/classic/ [R=301,L,NC]
+  RewriteRule ^subscribe-thank-you/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
+  RewriteRule ^subscription-confirmation/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
 
   # WordPress short links (?p=, ?page_id=, ?cat=, ?tag_ID=) -> the page.
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=1123(?:&|$)

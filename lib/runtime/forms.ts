@@ -1,12 +1,13 @@
 import { $, $$ } from "./dom";
 
 /*
- * The site's forms post to /api/form.php (public/api/form.php), which emails
- * the submission and, for newsletter sign-ups, can add the person to Klaviyo:
+ * The site's forms post to /api/form.php, which emails the submission: on
+ * SiteGround that is public/api/form.php, on Vercel the "forms" service (forms/):
  * - Elementor forms: footer newsletter (every page) and /subscribe/
  * - Contact Form 7: the private feedback form on /reviews/
  * - the comment form on /about/sophia-kim/
- * Messages are the plugins' own default texts. Google reCAPTCHA v2 checkboxes
+ * Messages are the plugins' own default texts, except when nothing was sent: then
+ * the guest is told so, with the spa's email address. Google reCAPTCHA v2 checkboxes
  * (same site keys as the live site) load as on the live site (see captcha()).
  */
 
@@ -30,7 +31,8 @@ function captcha(form: HTMLFormElement): () => string | null {
       const g = grecaptcha();
       if (!g?.render) return void setTimeout(render, 350);
       const id = g.render(elementor, { ...elementor.dataset } as Record<string, string>);
-      form.addEventListener("reset", () => g.reset!(id));
+      // Google takes a tick once: a new one is needed after every try, sent or not.
+      for (const again of ["reset", "ks:not-sent"]) form.addEventListener(again, () => g.reset!(id));
     };
     render();
   }
@@ -72,13 +74,13 @@ function elementorForms() {
       form.classList.remove("elementor-form-waiting");
       form.insertAdjacentHTML(
         "beforeend",
-        ok ? '<div class="elementor-message elementor-message-success" role="alert">Your submission was successful.</div>' : '<div class="elementor-message elementor-message-danger" role="alert">Your submission failed because of an error.</div>',
+        ok ? '<div class="elementor-message elementor-message-success" role="alert">Your submission was successful.</div>' : '<div class="elementor-message elementor-message-danger" role="alert">Sorry, your sign-up was not sent. Please try again later, or email info@kingspa.com.</div>',
       );
       if (ok) {
         form.reset();
         // Same dataLayer event the Elementor form sends to Tag Manager.
         (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "form_submit", form_name: form.getAttribute("name") ?? "" });
-      }
+      } else form.dispatchEvent(new Event("ks:not-sent"));
     });
   }
 }
@@ -121,7 +123,9 @@ function cf7Forms() {
       if (ok) {
         say("Thank you for your message. It has been sent.", "sent");
         form.reset();
-      } else say("There was an error trying to send your message. Please try again later.", "failed");
+      } else say("Sorry, your message was not sent. Please try again later, or email info@kingspa.com.", "failed");
+      // Contact Form 7's own event: the plugin's reCAPTCHA script clears the tick on it, so the guest can try again.
+      form.dispatchEvent(new CustomEvent("wpcf7submit", { bubbles: true, detail: { status: ok ? "mail_sent" : "mail_failed" } }));
     });
   }
 }

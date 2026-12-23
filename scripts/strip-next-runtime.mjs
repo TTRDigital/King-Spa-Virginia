@@ -10,7 +10,7 @@
  * stands, or moved to the end of <head> for data-ks-tags="head".
  * Fails the build if a page still references Next.js's scripts afterwards.
  */
-import { readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const OUT = path.resolve("out");
@@ -60,5 +60,7 @@ console.log(`[pages] Next.js browser runtime removed from ${files} pages (${Math
 // this catches a copy made some other way.
 if (process.env.VERCEL) {
   await rm(path.join(OUT, "api"), { recursive: true, force: true });
+  // An unknown address: Vercel shows /404.html, SiteGround /404-error/ (public/.htaccess). Same page on both.
+  await copyFile(path.join(OUT, "404-error", "index.html"), path.join(OUT, "404.html"));
   console.log("[pages] out/api/ (the PHP form handler) left out of the Vercel build");
 }

@@ -1,6 +1,6 @@
-# Builds the static site and uploads it to SiteGround over FTPS.
-# Runs on every push, when Sanity publishes (webhook -> repository_dispatch),
-# and from Actions > "Deploy to SiteGround" > Run workflow.
+# Builds and tests the static site on every push and when Sanity publishes (webhook -> repository_dispatch).
+# Uploads it to SiteGround over FTPS only when a person starts it: Actions > "Deploy to SiteGround" >
+# Run workflow. That replaces the site guests use, as long as the address points to SiteGround.
 #
 # Repository secrets (Settings > Secrets and variables > Actions > Secrets):
 #   SG_FTP_SERVER    FTP host from SiteGround Site Tools > Site > FTP Accounts
@@ -52,6 +52,9 @@ jobs:
       - name: Check vercel.json
         run: node scripts/vercel-config.mjs --check
 
+      - name: Tests (the forms and the forwarding on Vercel)
+        run: npm test
+
       # WebP copies of the photos only change when the photos do.
       - name: Reuse WebP copies
         uses: actions/cache@v4
@@ -83,8 +86,8 @@ jobs:
           retention-days: 14
 
       - name: Upload to SiteGround
-        # Skipped (build check only) until the FTP secrets are added.
-        if: env.SG_FTP_SERVER != ''
+        # By hand only (Run workflow), never after a push or a merge. Also skipped until the FTP secrets are added.
+        if: github.event_name == 'workflow_dispatch' && env.SG_FTP_SERVER != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.SG_FTP_SERVER }}

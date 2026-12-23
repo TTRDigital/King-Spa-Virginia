@@ -4,7 +4,7 @@ The KING SPA Virginia website, rebuilt from the WordPress + Elementor site as a
 Next.js 16 static export with Sanity as the CMS. Every page keeps its live URL,
 text, photos, titles and descriptions; old WordPress URLs redirect (public/.htaccess).
 The site is plain files hosted on SiteGround; there is no server code apart from
-the form handler (public/api/form.php).
+the form handler (public/api/form.php). It can also run on Vercel, see "On Vercel" below.
 
 ## How it fits together
 
@@ -18,7 +18,7 @@ the form handler (public/api/form.php).
 | CMS | Sanity Studio at `/cms` (`sanity.config.ts`, `sanity/`) |
 | SEO | as on the live site: titles, meta, Open Graph and other head tags (`lib/seo.ts`), the live JSON-LD (`lib/schema.ts`), Rank Math-style sitemaps `/sitemap_index.xml` + `post-`/`page-`/`category-sitemap.xml` (`lib/sitemaps.ts`, data in `lib/data/sitemaps.json`), `public/robots.txt` |
 | Hosting rules | `public/.htaccess` (https, host, redirects, 410s, headers, caching) |
-| Forms | `public/api/form.php` (mail + optional Klaviyo + reCAPTCHA check; drops posts sent within 2 seconds of the page opening, which only bots do) |
+| Forms | on Vercel `forms/`; on SiteGround `public/api/form.php` (mail + optional Klaviyo + reCAPTCHA check; refuses posts sent within 2 seconds of the page opening, which only bots do) |
 
 Content: the site reads Sanity at build time and lays it over the built-in copy,
 page by page (a page in Sanity replaces the built-in one; pages added in Sanity are
@@ -82,11 +82,11 @@ another project's ID from the environment.
    - `overwrite` replaces Sanity's documents with the built-in content.
    The "only" box limits it to document IDs starting with the given text
    (e.g. `page-_home,siteChrome`).
-5. **Rebuild on publish** (optional) — a Sanity webhook (API → Webhooks) that POSTs to
+5. **Test build on publish** (optional) — a Sanity webhook (API → Webhooks) that POSTs to
    `https://api.github.com/repos/TTRDigital/King-Spa-Virginia/dispatches` with the body
    `{"event_type":"sanity-publish"}` and an `Authorization: Bearer <token>` header
    (a fine-grained GitHub token for this repository with "Contents: read and write").
-   Otherwise run "Deploy to SiteGround" by hand after publishing.
+   It builds the site but doesn't upload it: to put published changes on SiteGround, run "Deploy to SiteGround" by hand.
 
 In the Studio, editors change headings, text, buttons, links and photos (with alt
 text). The "Layout (advanced)" groups hold the class names and settings that tie each
@@ -94,8 +94,9 @@ element to the live stylesheet; leave them unless you know Elementor.
 
 ## Deploy (GitHub Actions → SiteGround over FTPS)
 
-"Deploy to SiteGround" runs on every push to this branch or `main`, on Sanity publish
-(webhook above) and by hand. Repository secrets:
+"Deploy to SiteGround" builds and tests the site on every push to this branch or `main`, on Sanity publish
+(webhook above) and by hand. It uploads only when started by hand (Actions → "Deploy to SiteGround" → Run workflow),
+which replaces the site at SiteGround. Repository secrets:
 
 | Secret | |
 | --- | --- |
@@ -104,29 +105,47 @@ element to the live stylesheet; leave them unless you know Elementor.
 | `RECAPTCHA_SECRET_ELEMENTOR`, `RECAPTCHA_SECRET_CF7` | Optional: secret keys for the reCAPTCHA site keys on the newsletter and review forms, so the server checks them too. |
 | `KLAVIYO_LIST_ID` | Optional: Klaviyo list that newsletter sign-ups join. |
 
-Until the FTP secrets exist the workflow only builds (a check that the site builds).
+Until the FTP secrets exist a run by hand only builds, too.
 The form settings are written at deploy time to `api/.config.php`, which is never in
 the repository and is blocked from the web by `.htaccess`.
 
-## Vercel preview (king-spa-virginia.vercel.app)
+## On Vercel
 
-One Vercel project with two services (`vercel.json`), so the versions can be compared side by side:
+One Vercel project with three services (`vercel.json`):
 
 | Address | Service | What it is |
 | --- | --- | --- |
 | `/` (everything not below) | `app` (repository root) | This site: the copy of the live site (the same build SiteGround gets) |
+| `/api/form.php` | `forms` (`forms/`) | Answers the site's forms, as `public/api/form.php` does on SiteGround |
 | `/v1/` | `redesign` (`redesign/`) | Rory's redesign, Direction A |
 | `/v2/` | `redesign` | Rory's redesign, Direction B |
 | `/photos/`, `/redesign/` | `redesign` | The redesign's photos and build files |
 
-- Both services are static Next.js exports; neither calls the other, so there are no service bindings.
+- `/v1/`, `/v2/`, `/photos/` and `/redesign/` work on previews only. On `virginia.kingspa.com` they are not found.
+- `app` and `redesign` are static Next.js exports, `forms` is a small Next.js server app. None calls another, so there are
+  no service bindings.
 - The `app` service's redirects, rewrites and headers come from `public/.htaccess`. After changing `.htaccess`,
   run `node scripts/vercel-config.mjs` and commit `vercel.json` (the deploy workflow stops if it is out of date).
-- Every address on the vercel.app domain sends `X-Robots-Tag: noindex`: it is a preview, and the real site is
-  virginia.kingspa.com.
-- The contact forms post to `/api/form.php`, which only runs on SiteGround, so they don't send on Vercel.
+- Every address except `virginia.kingspa.com` sends `X-Robots-Tag: noindex`, so previews stay out of search results.
+- WordPress-only addresses that answer 410 on SiteGround answer 404 on Vercel. `/?p=<id>` of an unknown page shows the home page.
+- `npm test` checks the forms and these rules.
 - Vercel builds and publishes on every push to the production branch (`claude/charming-feynman-y7u1sg`);
   connecting the project alone does not deploy. Test the build locally with `vercel build` (Vercel CLI).
+
+### Form settings on Vercel
+
+Project Settings → Environment Variables, **Production only**, then redeploy. Without them a guest is told that nothing was
+sent (never a thank-you), and the Vercel log names the missing setting. `forms/.env.example` has the same list.
+
+| Variable | |
+| --- | --- |
+| `POSTMARK_SERVER_TOKEN` | Sends the emails (or `RESEND_API_KEY` for Resend). Optional: `POSTMARK_MESSAGE_STREAM`, default `outbound`. |
+| `LEAD_EMAIL_TO` | Who gets the messages (comma-separated for several). |
+| `LEAD_EMAIL_FROM` | The sender, an address that Postmark or Resend has verified. |
+| `GHL_WEBHOOK_URL` | Optional: a GoHighLevel inbound webhook that gets newsletter sign-ups. Feedback and comments never go there. |
+| `RECAPTCHA_SECRET_ELEMENTOR`, `RECAPTCHA_SECRET_CF7` | Optional: secret keys of the reCAPTCHA boxes on the newsletter and review forms, so the server checks them too. The site keys must allow `virginia.kingspa.com`. |
+
+Klaviyo sign-ups exist on SiteGround only.
 
 ## DNS and HTTPS (Cloudflare)
 
