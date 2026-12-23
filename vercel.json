@@ -5183,8 +5183,28 @@
           "permanent": true
         },
         {
+          "source": "/wp-content/uploads/2021/10/Gold-Sauna-Inside-1024x683.jpg",
+          "destination": "/images/wp/2021/10/Gold-Sauna-Inside-1024x683.jpg",
+          "permanent": true
+        },
+        {
+          "source": "/wp-content/uploads/2021/10/Gold-Sauna-Inside-2048x1365.jpg",
+          "destination": "/images/wp/2021/10/Gold-Sauna-Inside-2048x1365.jpg",
+          "permanent": true
+        },
+        {
+          "source": "/wp-content/uploads/2021/10/Outdoor-Pool-2048x1365.jpg",
+          "destination": "/images/wp/2021/10/Outdoor-Pool-2048x1365.jpg",
+          "permanent": true
+        },
+        {
           "source": "/wp-content/uploads/elementor/google-fonts/fonts/:f*",
           "destination": "/fonts/:f*",
+          "permanent": true
+        },
+        {
+          "source": "/wp-content/uploads/:f(.+?)-:w(\\d+)x:h(\\d+).:ext(jpe?g|png|gif).webp",
+          "destination": "/images/wp/:f.:ext",
           "permanent": true
         },
         {

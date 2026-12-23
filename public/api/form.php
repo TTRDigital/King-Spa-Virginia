@@ -45,7 +45,8 @@ if ((int) ($_POST['ks_t'] ?? 0) < 2000) reply(false, 400);
 $clean = function ($v, $max = 2000) {
   $v = is_string($v) ? trim($v) : '';
   $v = str_replace(["\r\n", "\r"], "\n", $v);
-  return mb_substr(strip_tags($v), 0, $max);
+  // Not strip_tags(): the mail is plain text, and it would cut "We <3 this place" after "We ".
+  return mb_substr($v, 0, $max);
 };
 
 // Google reCAPTCHA v2 (the forms that have the checkbox on the live site).
@@ -78,12 +79,12 @@ if ($kind === 'newsletter') {
   if (!recaptcha_ok($config['recaptcha_secret_cf7'] ?? '', $token)) reply(false, 400);
   $email = filter_var($clean($_POST['email-address'] ?? '', 200), FILTER_VALIDATE_EMAIL);
   if (!$email || $clean($_POST['fullname'] ?? '') === '' || $clean($_POST['message'] ?? '') === '') reply(false, 400);
-  $fields = ['Full name' => $clean($_POST['fullname'] ?? '', 200), 'Date of visit' => $clean($_POST['date'] ?? '', 40), 'Email' => $email, 'Phone' => $clean($_POST['phone'] ?? '', 40), 'Message' => $clean($_POST['message'] ?? '', 5000)];
+  $fields = ['Full name' => $clean($_POST['fullname'] ?? '', 200), 'Date of visit' => $clean($_POST['date'] ?? '', 40), 'Email' => $email, 'Phone' => $clean($_POST['phone'] ?? '', 40), 'Message' => $clean($_POST['message'] ?? '', 65525)];
   $subject = 'New feedback from the Reviews page (virginia.kingspa.com)';
 } else {
   $email = filter_var($clean($_POST['email'] ?? '', 200), FILTER_VALIDATE_EMAIL);
   if (!$email || $clean($_POST['comment'] ?? '') === '' || $clean($_POST['author'] ?? '') === '') reply(false, 400);
-  $fields = ['Name' => $clean($_POST['author'] ?? '', 200), 'Email' => $email, 'Website' => $clean($_POST['url'] ?? '', 300), 'Comment' => $clean($_POST['comment'] ?? '', 5000)];
+  $fields = ['Name' => $clean($_POST['author'] ?? '', 200), 'Email' => $email, 'Website' => $clean($_POST['url'] ?? '', 300), 'Comment' => $clean($_POST['comment'] ?? '', 65525)];
   $subject = 'New comment (virginia.kingspa.com)';
 }
 

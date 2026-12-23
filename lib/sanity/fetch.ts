@@ -2,6 +2,10 @@ import "server-only";
 
 import { apiVersion, dataset, projectId } from "@/sanity/env";
 
+// Vercel keeps Next.js's fetch cache from one build to the next, and "force-cache" below would answer a rebuild with
+// the old content. Sanity's request tag (only a label in its logs) makes the address new for every deployment.
+const buildTag = process.env.VERCEL ? (process.env.VERCEL_DEPLOYMENT_ID ?? `build-${Date.now()}`) : "";
+
 /**
  * Fetch published content from Sanity's API CDN.
  *
@@ -21,6 +25,7 @@ export async function sanityFetch<T>(
   for (const [key, value] of Object.entries(params)) {
     search.set(`$${key}`, JSON.stringify(value));
   }
+  if (buildTag) search.set("tag", buildTag);
   // SANITY_API_URL points the build at another API host (used to test the
   // queries against a local mock of the seeded dataset); normally unset.
   const host = process.env.SANITY_API_URL?.replace(/\/$/, "") || `https://${projectId}.apicdn.sanity.io`;

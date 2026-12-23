@@ -8,7 +8,7 @@
 // The app's redirects, rewrites and headers are read from public/.htaccess, so old WordPress addresses behave
 // on Vercel as they do on SiteGround. Run it after changing public/.htaccess:  node scripts/vercel-config.mjs
 // `node scripts/vercel-config.mjs --check` (in the deploy workflow) fails when vercel.json is out of date.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -16,6 +16,15 @@ const htaccess = readFileSync(`${root}public/.htaccess`, "utf8");
 
 // The one public address: "missing" means that a rule applies on every other host.
 const notLive = [{ type: "host", value: "virginia.kingspa.com" }];
+
+/** Photos in public/images/wp/ named like a resized copy (photo-300x200.jpg) whose original isn't there. */
+function sizedPhotos() {
+  const dir = `${root}public/images/wp/`;
+  return readdirSync(dir, { recursive: true })
+    .map((f) => f.replaceAll("\\", "/"))
+    .filter((f) => /-\d+x\d+\.\w+$/.test(f) && !existsSync(dir + f.replace(/-\d+x\d+(\.\w+)$/, "$1")))
+    .sort();
+}
 
 export function buildConfig() {
   const lines = htaccess.split("\n").map((l) => l.trim());
@@ -47,8 +56,11 @@ export function buildConfig() {
     // Blog paging: /blog/1/ -> /blog/
     { source: "/blog/:n(0*1)/", destination: "/blog/", permanent: true },
     { source: "/blog/page/:n(0*1)/", destination: "/blog/", permanent: true },
-    // WordPress uploads -> public/images/wp/ (resized copies and WebP twins -> the original).
+    // WordPress uploads -> public/images/wp/ (resized copies and WebP twins -> the original, except the few resized
+    // photos that are here without their original).
+    ...sizedPhotos().map((f) => ({ source: `/wp-content/uploads/${f}`, destination: `/images/wp/${f}`, permanent: true })),
     { source: "/wp-content/uploads/elementor/google-fonts/fonts/:f*", destination: "/fonts/:f*", permanent: true },
+    { source: "/wp-content/uploads/:f(.+?)-:w(\\d+)x:h(\\d+).:ext(jpe?g|png|gif).webp", destination: "/images/wp/:f.:ext", permanent: true },
     { source: "/wp-content/uploads/:f(.+\\.(?:jpe?g|png|gif)).webp", destination: "/images/wp/:f", permanent: true },
     { source: "/wp-content/uploads/:f(.+?)-:w(\\d+)x:h(\\d+).:ext(jpe?g|png|gif|webp)", destination: "/images/wp/:f.:ext", permanent: true },
     { source: "/wp-content/uploads/:f+", destination: "/images/wp/:f+", permanent: true },

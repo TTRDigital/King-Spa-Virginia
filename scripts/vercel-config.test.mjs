@@ -1,6 +1,6 @@
 // What must hold before virginia.kingspa.com points at Vercel. Run: npm test
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { buildConfig, configText } from "./vercel-config.mjs";
 
@@ -33,4 +33,14 @@ test("old addresses forward once, and never to themselves", () => {
   assert.equal(to.get("/subscribe-thank-you/"), "/");
   assert.equal(to.get("/subscription-confirmation/"), "/");
   assert.equal(to.get("/body-scrub-2/women/cbd-oil/"), "/body-scrub/women/cbd-oil/");
+});
+
+test("old photo addresses lead to a photo that is here", () => {
+  // The plain-text ones; patterns are covered by the cases below.
+  const photos = redirects.filter((r) => r.source.startsWith("/wp-content/uploads/") && !/[:(]/.test(r.source));
+  assert.ok(photos.length >= 3);
+  for (const r of photos) assert.ok(existsSync(new URL(`../public${r.destination}`, import.meta.url)), r.destination);
+  const rules = redirects.filter((r) => r.source.startsWith("/wp-content/uploads/")).map((r) => r.source);
+  const at = (start) => rules.findIndex((s) => s.startsWith(start) && s.endsWith(").webp"));
+  assert.ok(at("/wp-content/uploads/:f(.+?)-:w") < at("/wp-content/uploads/:f(.+\\.(?:"), "a resized photo's WebP twin goes to the original, not to the resized copy");
 });

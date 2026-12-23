@@ -31,7 +31,8 @@ function captcha(form: HTMLFormElement): () => string | null {
       const g = grecaptcha();
       if (!g?.render) return void setTimeout(render, 350);
       const id = g.render(elementor, { ...elementor.dataset } as Record<string, string>);
-      form.addEventListener("reset", () => g.reset!(id));
+      // Google takes a tick once: a new one is needed after every try, sent or not.
+      for (const again of ["reset", "ks:not-sent"]) form.addEventListener(again, () => g.reset!(id));
     };
     render();
   }
@@ -79,7 +80,7 @@ function elementorForms() {
         form.reset();
         // Same dataLayer event the Elementor form sends to Tag Manager.
         (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "form_submit", form_name: form.getAttribute("name") ?? "" });
-      }
+      } else form.dispatchEvent(new Event("ks:not-sent"));
     });
   }
 }
@@ -123,6 +124,8 @@ function cf7Forms() {
         say("Thank you for your message. It has been sent.", "sent");
         form.reset();
       } else say("Sorry, your message was not sent. Please try again later, or email info@kingspa.com.", "failed");
+      // Contact Form 7's own event: the plugin's reCAPTCHA script clears the tick on it, so the guest can try again.
+      form.dispatchEvent(new CustomEvent("wpcf7submit", { bubbles: true, detail: { status: ok ? "mail_sent" : "mail_failed" } }));
     });
   }
 }

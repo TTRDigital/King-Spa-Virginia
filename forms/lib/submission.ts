@@ -42,11 +42,11 @@ export function parseSubmission(data: FormData): Parsed {
     required = [];
   } else if (kind === "review") {
     subject = "New feedback from the Reviews page (virginia.kingspa.com)";
-    fields = { "Full name": read(data, "fullname", 200), "Date of visit": read(data, "date", 40), Email: email, Phone: read(data, "phone", 40), Message: read(data, "message", 5000) };
+    fields = { "Full name": read(data, "fullname", 200), "Date of visit": read(data, "date", 40), Email: email, Phone: read(data, "phone", 40), Message: read(data, "message", 65525) };
     required = ["Full name", "Message"];
   } else {
     subject = "New comment (virginia.kingspa.com)";
-    fields = { Name: read(data, "author", 200), Email: email, Website: read(data, "url", 300), Comment: read(data, "comment", 5000) };
+    fields = { Name: read(data, "author", 200), Email: email, Website: read(data, "url", 300), Comment: read(data, "comment", 65525) };
     required = ["Name", "Comment"];
   }
   if (!EMAIL.test(email) || required.some((k) => !fields[k])) return { ok: false, reason: "missing_field" };

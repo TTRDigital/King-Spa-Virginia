@@ -28,7 +28,7 @@ afterEach(() => {
   console.error = realError;
 });
 
-const email = () => Object.assign(process.env, { POSTMARK_SERVER_TOKEN: "t", LEAD_EMAIL_TO: "a@example.com, b@example.com", LEAD_EMAIL_FROM: "site@example.com" });
+const email = () => Object.assign(process.env, { POSTMARK_SERVER_TOKEN: "t", LEAD_EMAIL_TO: "a@example.com, B Smith <b@example.com>", LEAD_EMAIL_FROM: '"KING SPA" <site@example.com>' });
 const FORMS = {
   newsletter: { ks_form: "newsletter", ks_form_name: "Footer Newsletter", "form_fields[first_name]": "Ana", "form_fields[last_name]": "Lee", "form_fields[email]": "guest@example.org" },
   review: { ks_form: "review", fullname: "Ana Lee", date: "2026-12-20", "email-address": "guest@example.org", phone: "7035550100", message: "Please write to my other address, ana@gmail.com, or on WhatsApp. Is there a free gift?" },
@@ -58,7 +58,7 @@ test("each form is emailed once with its fields, to everyone on the list", async
   email();
   for (const f of Object.values(FORMS)) assert.deepEqual(await send(f), [200, true]);
   assert.equal(calls.length, 3);
-  for (const c of calls) assert.deepEqual([c.url, c.body.To, c.body.ReplyTo], ["https://api.postmarkapp.com/email", "a@example.com,b@example.com", "guest@example.org"]);
+  for (const c of calls) assert.deepEqual([c.url, c.body.To, c.body.ReplyTo], ["https://api.postmarkapp.com/email", "a@example.com,B Smith <b@example.com>", "guest@example.org"]);
   assert.match(String(calls[1].body.TextBody), /ana@gmail\.com, or on WhatsApp[\s\S]*Page: https:\/\/virginia\.kingspa\.com\/reviews\//);
 });
 
