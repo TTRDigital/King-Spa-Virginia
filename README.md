@@ -18,7 +18,7 @@ the form handler (public/api/form.php). It can also run on Vercel, see "On Verce
 | CMS | Sanity Studio at `/cms` (`sanity.config.ts`, `sanity/`) |
 | SEO | as on the live site: titles, meta, Open Graph and other head tags (`lib/seo.ts`), the live JSON-LD (`lib/schema.ts`), Rank Math-style sitemaps `/sitemap_index.xml` + `post-`/`page-`/`category-sitemap.xml` (`lib/sitemaps.ts`, data in `lib/data/sitemaps.json`), `public/robots.txt` |
 | Hosting rules | `public/.htaccess` (https, host, redirects, 410s, headers, caching) |
-| Forms | on Vercel `forms/`; on SiteGround `public/api/form.php` (mail + optional Klaviyo + reCAPTCHA check; drops posts sent within 2 seconds of the page opening, which only bots do) |
+| Forms | on Vercel `forms/`; on SiteGround `public/api/form.php` (mail + optional Klaviyo + reCAPTCHA check; refuses posts sent within 2 seconds of the page opening, which only bots do) |
 
 Content: the site reads Sanity at build time and lays it over the built-in copy,
 page by page (a page in Sanity replaces the built-in one; pages added in Sanity are
