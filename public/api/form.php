@@ -39,7 +39,8 @@ $kind = $_POST['ks_form'] ?? '';
 if (!in_array($kind, ['newsletter', 'review', 'comment'], true)) reply(false, 400);
 
 // Spam check: the page script sends how long the page was open (ms); bots post at once or without it.
-if ((int) ($_POST['ks_t'] ?? 0) < 2000) reply(true);
+// Answered as an error, never as "sent": forms/lib/submission.ts, the Vercel handler, has the same rules.
+if ((int) ($_POST['ks_t'] ?? 0) < 2000) reply(false, 400);
 
 $clean = function ($v, $max = 2000) {
   $v = is_string($v) ? trim($v) : '';

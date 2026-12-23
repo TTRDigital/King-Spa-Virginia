@@ -52,6 +52,9 @@ jobs:
       - name: Check vercel.json
         run: node scripts/vercel-config.mjs --check
 
+      - name: Tests (the forms and the forwarding on Vercel)
+        run: npm test
+
       # WebP copies of the photos only change when the photos do.
       - name: Reuse WebP copies
         uses: actions/cache@v4

@@ -7,6 +7,7 @@
     "build": "node scripts/optimize-images.mjs && node scripts/build-runtime.mjs && node -e \"require('fs').rmSync('.next/cache/fetch-cache',{recursive:true,force:true})\" && next build && node scripts/strip-next-runtime.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/vercel-config.test.mjs forms/test/form.test.ts",
     "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts"
   },
   "dependencies": {

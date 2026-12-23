@@ -1,7 +1,10 @@
-// Writes /vercel.json: one Vercel project (king-spa-virginia.vercel.app) with two services,
+// Writes /vercel.json: one Vercel project with three services,
 //   app       this repository's site, the copy of the live site, at /
+//   forms     the answer to the site's forms (forms/) at /api/form.php; PHP doesn't run on Vercel
 //   redesign  Rory's redesign (redesign/): Direction A at /v1/, Direction B at /v2/, its photos at /photos/
-//             and its build files at /redesign/
+//             and its build files at /redesign/. On previews only: on virginia.kingspa.com these addresses go
+//             to the app, which has no such pages (404).
+// Every address except virginia.kingspa.com is kept out of search engines.
 // The app's redirects, rewrites and headers are read from public/.htaccess, so old WordPress addresses behave
 // on Vercel as they do on SiteGround. Run it after changing public/.htaccess:  node scripts/vercel-config.mjs
 // `node scripts/vercel-config.mjs --check` (in the deploy workflow) fails when vercel.json is out of date.
@@ -10,6 +13,9 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const htaccess = readFileSync(`${root}public/.htaccess`, "utf8");
+
+// The one public address: "missing" means that a rule applies on every other host.
+const notLive = [{ type: "host", value: "virginia.kingspa.com" }];
 
 export function buildConfig() {
   const lines = htaccess.split("\n").map((l) => l.trim());
@@ -30,7 +36,8 @@ export function buildConfig() {
     const keys = c[1] === "(?:p|page_id)" ? ["p", "page_id"] : [c[1]];
     for (const key of keys)
       for (const source of ["/", "/index.php"])
-        redirects.push({ source, has: [{ type: "query", key, value: c[2] }], destination: r[1], permanent: true });
+        // Vercel keeps the ?p= on the new address, so /?p=<home page> would redirect to itself forever. It shows the home page as it is.
+        if (source !== r[1]) redirects.push({ source, has: [{ type: "query", key, value: c[2] }], destination: r[1], permanent: true });
   }
 
   const categories = htaccess.match(/\^blog\/category\/\(([a-z|-]+)\)\/\$/)[1];
@@ -50,6 +57,7 @@ export function buildConfig() {
     { source: "/wp-sitemap-posts-post-:n(\\d+).xml", destination: "/post-sitemap.xml", permanent: true },
     { source: "/wp-sitemap-posts-page-:n(\\d+).xml", destination: "/page-sitemap.xml", permanent: true },
     { source: "/wp-sitemap-taxonomies-category-:n(\\d+).xml", destination: "/category-sitemap.xml", permanent: true },
+    { source: "/wp-sitemap-:s([a-z0-9_-]+).xml", destination: "/sitemap_index.xml", permanent: true },
   );
 
   rewrites.push(
@@ -89,6 +97,7 @@ export function buildConfig() {
         rewrites,
         headers: appHeaders,
       },
+      forms: { root: "forms", framework: "nextjs", buildCommand: "npm run build" },
       redesign: {
         root: "redesign",
         framework: "nextjs",
@@ -97,15 +106,17 @@ export function buildConfig() {
       },
     },
     trailingSlash: true,
-    // Public paths: the redesign's, then everything else to the live-site copy.
+    // Public paths: the forms, the redesign's (not on the real address), then everything else to the live-site copy.
     rewrites: [
-      { source: "/:dir(v1|v2|photos|redesign)", destination: { service: "redesign" } },
-      { source: "/:dir(v1|v2|photos|redesign)/(.*)", destination: { service: "redesign" } },
+      { source: "/api/form.php", destination: { service: "forms" } },
+      { source: "/:dir(v1|v2|photos|redesign)", missing: notLive, destination: { service: "redesign" } },
+      { source: "/:dir(v1|v2|photos|redesign)/(.*)", missing: notLive, destination: { service: "redesign" } },
       { source: "/(.*)", destination: { service: "app" } },
     ],
     headers: [
-      // The vercel.app address is a preview: kept out of search results (the real site is virginia.kingspa.com).
-      { source: "/(.*)", headers: [...security, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/(.*)", headers: security },
+      // Any other address (vercel.app, a preview) is kept out of search results.
+      { source: "/(.*)", missing: notLive, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ],
   };
 }
