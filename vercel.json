@@ -42,11 +42,6 @@
           "permanent": true
         },
         {
-          "source": "/back-to-school-special/",
-          "destination": "/",
-          "permanent": true
-        },
-        {
           "source": "/blog/24k-gold/",
           "destination": "/treatments/facial/24k-gold/",
           "permanent": true
@@ -382,11 +377,6 @@
           "permanent": true
         },
         {
-          "source": "/body-scrub-2/",
-          "destination": "/",
-          "permanent": true
-        },
-        {
           "source": "/cbd-oil-massage/",
           "destination": "/massage-therapy/cbd-oil-massage/",
           "permanent": true
@@ -582,6 +572,16 @@
           "permanent": true
         },
         {
+          "source": "/specials/",
+          "destination": "/kingspa-virginia-offers/",
+          "permanent": true
+        },
+        {
+          "source": "/benefit-facial-with-peel/",
+          "destination": "/treatments/facial/",
+          "permanent": true
+        },
+        {
           "source": "/body-scrub-2/men/",
           "destination": "/body-scrub/men/",
           "permanent": true
@@ -624,6 +624,16 @@
         {
           "source": "/subscription-confirmation/",
           "destination": "/",
+          "permanent": true
+        },
+        {
+          "source": "/back-to-school-special/",
+          "destination": "/kingspa-virginia-offers/",
+          "permanent": true
+        },
+        {
+          "source": "/body-scrub-2/",
+          "destination": "/body-scrub/",
           "permanent": true
         },
         {

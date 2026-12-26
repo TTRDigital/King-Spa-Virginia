@@ -55,7 +55,6 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^about/terms-conditions/?$ https://%{HTTP_HOST}/about/terms-and-conditions/ [R=301,L,NC]
   RewriteRule ^aqua-pool/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
   RewriteRule ^areas-we-serve/?$ https://%{HTTP_HOST}/about/areas-we-serve-2/ [R=301,L,NC]
-  RewriteRule ^back-to-school-special/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
   RewriteRule ^blog/24k-gold/?$ https://%{HTTP_HOST}/treatments/facial/24k-gold/ [R=301,L,NC]
   RewriteRule ^blog/about/?$ https://%{HTTP_HOST}/about/ [R=301,L,NC]
   RewriteRule ^blog/aqua-pool/?$ https://%{HTTP_HOST}/explore/korean-bath-spa/aqua-pool/ [R=301,L,NC]
@@ -123,7 +122,6 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^blog/v-steam/?$ https://%{HTTP_HOST}/treatments/v-steam/ [R=301,L,NC]
   RewriteRule ^blog/water-drop/?$ https://%{HTTP_HOST}/treatments/facial/water-drop/ [R=301,L,NC]
   RewriteRule ^blog/women/?$ https://%{HTTP_HOST}/body-scrub/women/ [R=301,L,NC]
-  RewriteRule ^body-scrub-2/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
   RewriteRule ^cbd-oil-massage/?$ https://%{HTTP_HOST}/massage-therapy/cbd-oil-massage/ [R=301,L,NC]
   RewriteRule ^charcoal-sauna/?$ https://%{HTTP_HOST}/explore/charcoal-sauna/ [R=301,L,NC]
   RewriteRule ^contact-us/?$ https://%{HTTP_HOST}/about/contact-us/ [R=301,L,NC]
@@ -165,6 +163,8 @@ ErrorDocument 410 /404-error/index.html
   # Addresses that were broken on the WordPress site, or that had a page there and have none here:
   # the newsletter's two thank-you pages go to the home page.
   RewriteRule ^promotions/?$ https://%{HTTP_HOST}/kingspa-virginia-offers/ [R=301,L,NC]
+  RewriteRule ^specials/?$ https://%{HTTP_HOST}/kingspa-virginia-offers/ [R=301,L,NC]
+  RewriteRule ^benefit-facial-with-peel/?$ https://%{HTTP_HOST}/treatments/facial/ [R=301,L,NC]
   RewriteRule ^body-scrub-2/men/?$ https://%{HTTP_HOST}/body-scrub/men/ [R=301,L,NC]
   RewriteRule ^body-scrub-2/men/cbd-oil/?$ https://%{HTTP_HOST}/body-scrub/men/cbd-oil/ [R=301,L,NC]
   RewriteRule ^body-scrub-2/men/classic/?$ https://%{HTTP_HOST}/body-scrub/men/classic/ [R=301,L,NC]
@@ -174,6 +174,9 @@ ErrorDocument 410 /404-error/index.html
   RewriteRule ^body-scrub-2/women/classic/?$ https://%{HTTP_HOST}/body-scrub/women/classic/ [R=301,L,NC]
   RewriteRule ^subscribe-thank-you/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
   RewriteRule ^subscription-confirmation/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
+  # Sent to the home page by the WordPress site; Google showed both, so they go to the page on their subject.
+  RewriteRule ^back-to-school-special/?$ https://%{HTTP_HOST}/kingspa-virginia-offers/ [R=301,L,NC]
+  RewriteRule ^body-scrub-2/?$ https://%{HTTP_HOST}/body-scrub/ [R=301,L,NC]
 
   # WordPress short links (?p=, ?page_id=, ?cat=, ?tag_ID=) -> the page.
   RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=1123(?:&|$)

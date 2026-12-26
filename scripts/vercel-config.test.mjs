@@ -35,6 +35,14 @@ test("old addresses forward once, and never to themselves", () => {
   assert.equal(to.get("/body-scrub-2/women/cbd-oil/"), "/body-scrub/women/cbd-oil/");
 });
 
+test("old addresses that Google sent guests to lead to a page on the same subject, not the home page", () => {
+  const to = new Map(redirects.filter((r) => !r.has).map((r) => [r.source, r.destination]));
+  assert.equal(to.get("/specials/"), "/kingspa-virginia-offers/");
+  assert.equal(to.get("/back-to-school-special/"), "/kingspa-virginia-offers/");
+  assert.equal(to.get("/body-scrub-2/"), "/body-scrub/");
+  assert.equal(to.get("/benefit-facial-with-peel/"), "/treatments/facial/");
+});
+
 test("old photo addresses lead to a photo that is here", () => {
   // The plain-text ones; patterns are covered by the cases below.
   const photos = redirects.filter((r) => r.source.startsWith("/wp-content/uploads/") && !/[:(]/.test(r.source));
